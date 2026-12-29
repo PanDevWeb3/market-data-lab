@@ -1,34 +1,211 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Market Data Lab — PyFeed Lab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore three Python work samples by PyFeed Lab. Audit a crypto price feed, reconcile token transfers and replay webhook failures.">
+<title>PyFeed Lab · Python for Web3 data and support</title>
 <style>
-:root{--fg:#14233c;--dim:#54637a;--bg:#f5f6f8;--line:#dbe1ea;--blue:#224ede;--ink:#10213b;--rust:#b84321;--mint:#167461}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}main,nav{max-width:1152px;margin:auto;padding:0 28px}nav,header,.row,.brand,.tabs,.tools{display:flex;align-items:center;gap:12px}nav,header,.row{justify-content:space-between}nav{height:72px;border-bottom:1px solid var(--line)}.brand{font-weight:760;font-size:19px;letter-spacing:-.5px}.logo{display:grid;place-items:center;background:var(--blue);border-radius:10px;width:34px;height:34px}.mono,small,td,time{font:12px/1.6 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}small,.mono{letter-spacing:.065em;text-transform:uppercase;color:var(--dim)}.tag{display:inline-block;padding:4px 9px;background:#e6ecff;color:#274ec5;border-radius:4px;font-weight:700}header{margin:36px 0 24px;align-items:end;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;line-height:1.12;margin-bottom:9px}h2{font-size:19px;letter-spacing:-.03em}p{color:var(--dim)}.tabs{padding:4px;background:#e5e9f0;gap:3px;border-radius:10px}button,a{font:inherit;cursor:pointer}button{color:var(--dim);border:none;background:transparent;font-weight:650;font-size:13px;padding:9px 14px;border-radius:7px}button:hover{background:#dbe3f9}button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #1232}button:focus-visible,a:focus-visible{outline:3px solid #f68b46;outline-offset:2px}.panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.top{padding:22px 24px 14px;flex-wrap:wrap}.tools{flex-wrap:wrap}.download{border:1px solid var(--line);background:white;color:var(--fg)}.metric{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 24px 0;border-block:1px solid var(--line);padding:18px 0}.metric div{border-right:1px solid var(--line);padding-left:24px}.metric div:first-child{padding:0}.metric div:last-child{border:none}.metric strong{display:block;font-size:30px;letter-spacing:-1.5px;font-weight:660;line-height:1.35;font-variant-numeric:tabular-nums}.chart{padding:16px 20px 7px}.chart svg{display:block;width:100%;height:auto}.chart text{font:12px Consolas,monospace;fill:var(--dim)}.legend{display:flex;gap:15px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--dim);margin:0 24px 18px}.legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:6px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.grid article{padding:22px 23px}.sub{font-size:13px;margin:6px 0 14px}.count{background:#edf0f5;padding:3px 9px;border-radius:10px;font-weight:700;font-size:12px}table{width:100%;text-align:left;border-collapse:collapse}th{font-size:12px;color:var(--dim);font-weight:500}th,td{padding:7px 0;border-bottom:1px solid #e7eaf0}td:nth-child(2){font-weight:700;color:var(--rust)}td:last-child{font:13px/1.4 system-ui,sans-serif}.good{color:var(--mint)}.bad{color:var(--rust)}.dark{background:var(--ink);border-color:var(--ink);color:white}.dark p,.dark small{color:#bdcbe0}.dark button{background:#28436a;color:white}.dark button:hover{background:#395888}.events{padding:0;list-style:none;margin:8px 0}.events li{display:grid;grid-template-columns:54px 92px 1fr;gap:9px;padding:8px 0;border-bottom:1px solid #2b3d58;align-items:center;font-size:13px}.events time{color:#b6c7dc}.events b{font:700 12px Consolas,monospace;color:#a7bce1}.events .open{color:#ff9c73}.events .resolved{color:#68e1bd}.events li.latest{background:#243958}.note{padding:10px 0 0;font-size:13px}.foot{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;padding:5px 0 30px;font-size:13px;color:var(--dim)}a{color:var(--blue);font-weight:600;text-underline-offset:4px}.clean{padding:38px 0;color:var(--mint)}#status{font-size:13px}.dot{display:inline-block;background:currentColor;width:8px;height:8px;border-radius:50%;margin-right:7px}
-@media(max-width:800px){.grid{grid-template-columns:1fr}nav,main{padding:0 15px}.top{padding:17px 15px 10px}.metric{margin:6px 15px 0;grid-template-columns:1fr 1fr;gap:14px}.metric div{padding-left:10px}.metric div:nth-child(odd){padding:0}.metric div:nth-child(even){border:none}.metric strong{font-size:25px}.chart{padding:10px 5px}.grid article{padding:18px 15px}.tabs button,button{padding:8px 10px}.legend{margin:0 15px 15px}.events li{grid-template-columns:47px 74px 1fr;font-size:12px}header{margin:24px 0 18px}.brand{font-size:17px}nav{height:60px}small{font-size:11px}.tag{font-size:10px}}
+:root{--ink:#132c2d;--sub:#506664;--line:#d9e2dc;--pine:#0b4843;--teal:#006859;--mint:#c5f896;--bg:#f5f7f2;--paper:#fff;--rust:#a43718;--code:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main,nav,footer{width:min(1120px,92%);margin:auto}
+nav,.row,.links,.word,.switch,.tools,footer,.badges,.actions,.statusline{display:flex;align-items:center;gap:14px}
+nav,.row,footer{justify-content:space-between}
+nav{height:72px;border-bottom:1px solid var(--line)}
+.word{gap:10px;font-weight:770;letter-spacing:-.75px;font-size:22px}
+.mark{width:34px;height:34px;background:var(--pine);border-radius:9px;display:grid;place-items:center}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px;font-weight:600}
+.links{gap:24px}
+.links a,.actions a,footer a{font-size:14px;text-decoration:none}
+.links a:hover,.actions a:hover,footer a:hover{text-decoration:underline}
+button,a{touch-action:manipulation}
+button,select,.cta{font:inherit;font-size:14px;line-height:1.3;font-weight:600;color:var(--ink);background:white;border:1px solid var(--line);padding:10px 14px;border-radius:8px;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal);background:#f3faf6}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #ec9e38;outline-offset:3px}
+.cta{color:white!important;background:var(--pine);border-color:var(--pine);text-decoration:none;padding:10px 17px}
+h1,h2,h3,p{margin:0}
+.hero{display:grid;grid-template-columns:1fr 300px;gap:6%;align-items:center;margin:34px 0 32px}
+h1{font-size:clamp(34px,4.4vw,58px);line-height:1.05;letter-spacing:-.056em;font-weight:690}
+h1 em{font-style:normal;color:var(--teal)}
+.hero p{max-width:650px;margin-top:14px;font-size:17px;line-height:1.52;color:var(--sub)}
+.kicker,small,.mono,td,time{font:12px/1.5 var(--code);font-variant-numeric:tabular-nums}
+.kicker,small,.mono{letter-spacing:.075em;color:var(--sub);text-transform:uppercase}
+.kicker{display:flex;align-items:center;gap:9px;font-weight:700;margin:0 0 12px;color:var(--teal)}
+.kicker:before{content:'';width:9px;height:9px;border-radius:50%;background:#068265;box-shadow:0 0 0 4px #d9f1e5;margin-left:4px}
+.facts{padding-left:24px;border-left:1px solid #cddad2;display:grid;gap:13px}
+.facts strong,.facts span{display:block}
+.facts span{font-size:14px;color:var(--sub)}
+.facts strong{font-size:15px;font-weight:650}
+.selector{display:flex;border-bottom:1px solid #cbdad4;gap:25px;align-items:stretch;justify-content:flex-start}
+.selector a{display:flex;gap:9px;align-items:center;border-bottom:3px solid transparent;color:var(--sub);padding:14px 3px;font-size:16px;text-decoration:none;line-height:1.15}
+.selector a[aria-current=page],.selector a:hover{color:var(--teal);border-color:var(--teal)}
+.selector b{font:12px var(--code);color:var(--sub)}
+.selector a[aria-current=page] b{font-weight:bold;color:var(--teal)}
+.selector small{margin:auto 0 auto auto;font-size:11px;letter-spacing:.06em}
+.case{background:white;border:1px solid var(--line);border-radius:16px;margin:18px 0 0;overflow:hidden}
+[hidden]{display:none!important}
+.caseTop{background:#103f3b;color:#fff;display:flex;justify-content:space-between;gap:20px;padding:25px 29px;align-items:center}
+.caseTop h2{font-size:clamp(22px,2.3vw,29px);line-height:1.16;letter-spacing:-.8px;font-weight:620}
+.caseTop p{font-size:15px;color:#d3e4df;margin-top:8px;max-width:740px}
+.caseTop a{flex:none;color:var(--mint);text-underline-offset:5px;font-size:14px}
+.content{padding:24px 28px}
+.tools,.row,.badges,.actions,footer,.statusline{flex-wrap:wrap}
+.switch{gap:2px;border-radius:9px;background:#eaf0ed;padding:4px}
+.switch button{border:0;padding:8px 13px;font-size:13px;background:transparent;color:var(--sub)}
+.switch button[aria-pressed=true]{color:var(--teal);background:white;box-shadow:0 1px 4px #06231218}
+.switch button:hover{color:#072d27}
+.metric{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0;margin:18px 0 12px;border-block:1px solid var(--line)}
+.metric div{border-right:1px solid var(--line);padding-left:25px}
+.metric div:first-child{padding:0}
+.metric div:last-child{border:none}
+.metric strong{display:block;font-size:30px;letter-spacing:-1px;font-weight:660;line-height:1.23;font-variant-numeric:tabular-nums}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:12px var(--code);fill:var(--sub)}
+.legend{display:flex;gap:16px;align-items:center;font-size:13px;color:var(--sub);margin:8px 0;flex-wrap:wrap}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.good{color:var(--teal)}.bad{color:var(--rust)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.below{margin-top:25px;padding-top:22px;border-top:1px solid var(--line)}
+.sub,.note{color:var(--sub);font-size:14px;margin:6px 0 12px}
+h3{font-size:20px;letter-spacing:-.03em;line-height:1.25}
+.pill,.count{font:600 12px var(--code);padding:5px 8px;background:#ebf3ef;border-radius:6px;color:var(--pine)}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font-size:13px;color:var(--sub);font-weight:500}
+td{font-size:13px}
+th,td{padding:9px 4px;border-bottom:1px solid #e3ebe7}
+td:last-child{font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+#findings td:nth-child(2){color:var(--rust)}
+.clean{padding:28px 0;color:var(--teal)}
+.events{margin:0;list-style:none;padding:0}
+.events li{display:grid;grid-template-columns:50px 80px 1fr;align-items:center;gap:12px;font-size:14px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.events b{font:600 12px var(--code);color:var(--sub)}
+.events .open{color:var(--rust)}.events .resolved{color:var(--teal)}
+.latest{background:#e1f8d6}
+.code{font-family:var(--code);font-size:13px}
+.callout{border-radius:10px;background:#edf5ec;padding:17px 19px;line-height:1.55;color:#244f47}
+.numbers td:nth-child(n+2):nth-child(-n+4),.numbers th:nth-child(n+2):nth-child(-n+4){text-align:right}
+.numbers td:last-child,.numbers th:last-child{padding-left:24px}
+.numbers td,.numbers th{padding-block:12px}
+.overflow{overflow-x:auto}
+.flow{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin:24px 0}
+.step{padding:17px;border:1px solid var(--line);border-radius:12px;background:#fafcf9}
+.step strong{display:block;font-size:21px;margin:9px 0 5px;letter-spacing:-.5px}
+.step p{color:var(--sub);font-size:14px}
+.step.done{background:#e5f6de;border-color:#c7e6c0}
+.step.hold{background:#fff1e8;border-color:#f0d2be}
+.actions{margin-top:22px;gap:22px}
+footer{font-size:14px;color:var(--sub);padding:22px 0 32px}
+.feedback{display:flex;gap:24px;align-items:center;justify-content:space-between;margin-top:20px;padding:22px 26px;background:#e0f1d4;border-radius:14px}
+.feedback p{margin-top:4px;color:#34544b}
+.feedback a{white-space:nowrap}
+@media (max-width:830px){
+.hero{grid-template-columns:1fr;margin:27px 0 15px;gap:14px}
+.hero p{font-size:16px}
+.facts{padding:0;display:flex;flex-wrap:wrap;border:none;gap:8px 18px}
+.facts strong{font-size:14px}
+.facts div:first-child span,.selector small{display:none}
+.grid{grid-template-columns:1fr}
+.selector{gap:14px;justify-content:space-between}
+.selector a{font-size:14px}
+.selector b{display:none}
+.caseTop{align-items:flex-start;flex-direction:column;gap:9px;padding:20px}
+.content{padding:19px}
+.metric div{padding-left:14px}
+.feedback{flex-direction:column;gap:12px;align-items:flex-start}
+}
+@media(max-width:600px){
+main,nav,footer{width:94%}
+nav{height:61px}
+.word{font-size:18px;gap:7px}
+.mark{height:29px;width:29px}
+.links{gap:13px}.links a{font-size:13px}.links .cta{padding:8px 10px}
+.links a.hideSmall{display:none}
+.selector a{padding:12px 0;font-size:13px}
+.selector{gap:12px}
+.content{padding:14px 12px}
+.case{margin-top:12px}
+.caseTop{padding:18px 15px}
+.metric{grid-template-columns:1fr 1fr;gap:13px;margin:14px 0;padding:14px 0}
+.metric div:nth-child(odd){padding:0}.metric div:nth-child(even){border:none}
+.metric strong{font-size:25px}
+.switch{width:100%}.switch button{flex:1;padding:9px 6px}
+.row{gap:10px}
+.numbers th,.numbers td{font-size:11px;padding:10px 2px}
+.numbers td:last-child,.numbers th:last-child{padding-left:7px}
+td,th,.events li{font-size:12px}
+td:last-child{font-size:13px}
+.events li{grid-template-columns:42px 68px 1fr;gap:7px}
+.legend{gap:9px;font-size:12px}.actions{gap:15px}
+.flow{grid-template-columns:1fr}
+select{max-width:100%}
+}
 </style>
 </head>
 <body>
-<nav><div class="brand"><span class="logo"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M3 14h4l3-9 4 14 3-9h4"/></svg></span> PyFeed Lab</div><small class="tag">Synthetic data</small></nav>
+<nav aria-label="Main"><div class="word"><span class="mark"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#c5f896" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h4l3-9 4 14 3-9h4"/></svg></span>PyFeed Lab</div>
+<div class="links"><a class="hideSmall" href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a><a href="./PyFeed-Lab-Resume.pdf">CV (PDF)</a><a class="cta" href="https://cryptojobslist.com/@pyfeedlab">Contact ↗</a></div></nav>
 <main>
-<header><div><h1>Market data quality</h1><p>Compare a faulty feed with its clean reference, then replay the incident.</p></div>
-<div class="tabs" id="market" aria-label="Market"><button data-key="BTC-USD">BTC / USD</button><button data-key="ETH-USD">ETH / USD</button></div></header>
-<section class="panel">
-<div class="row top"><div><h2>Price observations</h2><small>01 Dec 2026 &nbsp; / &nbsp; 00:00–04:00 UTC &nbsp; / &nbsp; 5 min</small></div>
-<div class="tools"><div class="tabs" id="source" aria-label="Dataset"><button data-key="incoming">Incoming</button><button data-key="reference">Reference</button></div><button class="download" id="download">Export JSON ↓</button></div></div>
+<header class="hero">
+<div><div class="kicker">Remote · Part-time · Japan (JST)</div>
+<h1>Python tools for <em>Web3 operations</em></h1>
+<p>I help teams find gaps in market data, explain payment discrepancies and troubleshoot failed API calls. Try the three cases below.</p></div>
+<aside class="facts"><div><strong>35 automated tests</strong><span>Python · SQLite · JavaScript</span></div><div><strong>Written · Chinese, English, Japanese</strong><span>Calls in Chinese only</span></div></aside>
+</header>
+<div class="selector" role="navigation" aria-label="Work samples">
+<a href="#prices" data-case="prices"><b>01</b> Market data</a>
+<a href="#wallets" data-case="wallets"><b>02</b> Payment matching</a>
+<a href="#delivery" data-case="delivery"><b>03</b> Webhook retries</a>
+<small>Offline demos · Synthetic data</small>
+</div>
+<noscript>Please enable JavaScript to try the demos, or read the <a href="https://github.com/PanDevWeb3/market-data-lab">project notes on GitHub</a>.</noscript>
+<section data-panel="prices" class="case">
+<div class="caseTop"><div><h2>Can a full feed still be missing prices?</h2>
+<p>Compare 48 incoming rows with a clean reference. The audit checks every five-minute interval and shows which prices a dashboard should leave out.</p></div><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/feedcheck.py">Python source ↗</a></div>
+<div class="content">
+<div class="row"><div class="switch" id="market" aria-label="Market"><button data-key="BTC-USD">BTC / USD</button><button data-key="ETH-USD">ETH / USD</button></div>
+<div class="tools"><div class="switch" id="source" aria-label="Dataset"><button data-key="incoming">Incoming</button><button data-key="reference">Reference</button></div><button class="download" id="download">Export JSON ↓</button></div></div>
 <div class="metric" id="metrics" aria-live="polite"></div>
 <div class="chart"><svg id="plot" role="img" aria-label="Accepted prices over time with missing and conflicting observations marked"></svg></div>
-<div class="legend"><span style="--c:#295be0">Accepted price</span><span style="--c:#f4936e">Excluded slot</span><span style="--c:#d39b1e">Repeat removed</span><strong id="status"></strong></div>
-</section>
-<div class="grid">
-<article class="panel"><div class="row"><h2>Quality checks</h2><span class="count" id="count"></span></div><p class="sub">Conflicting prices stay out of the series. No interpolation.</p><div id="findings"></div></article>
-<article class="panel dark"><div class="row"><h2>Incident replay</h2><button id="play">▶ Replay</button></div><p class="sub">Six checks of the same window, one minute apart. The second failure opens an incident.</p><ol class="events" id="events"></ol><p class="note" id="summary" aria-live="polite"></p></article>
+<div class="legend"><span style="--c:#007b70">Accepted price</span><span style="--c:#f4936e">Excluded slot</span><span style="--c:#d39b1e">Repeat removed</span><strong id="status"></strong></div>
+
+<div class="grid below">
+<article class="panel"><div class="row"><h3>Quality checks</h3><span class="count" id="count"></span></div><p class="sub">Conflicting prices stay out of the series. No interpolation.</p><div id="findings"></div></article>
+<article class="panel dark"><div class="row"><h3>Incident replay</h3><button id="play">▶ Replay</button></div><p class="sub">Six checks of the same window, one minute apart. The second failure opens an incident.</p><ol class="events" id="events"></ol><p class="note" id="summary" aria-live="polite"></p></article>
 </div>
-<div class="foot"><span>Offline simulation. Alerts stay in a local SQLite outbox.</span><a href="https://github.com/PanDevWeb3/market-data-lab">View source on GitHub ↗</a></div>
-</main>
+
+<div class="actions"><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/CASE.md">Read the support ticket ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/test_lab.py">18 feed and incident tests ↗</a></div>
+</div></section>
+<section data-panel="wallets" class="case" hidden>
+<div class="caseTop"><div><h2>Which invoices have been paid in full?</h2>
+<p>Match token transfer logs to six invoices. Compare two snapshots to see how a split payment and a final confirmation change the result.</p></div><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/reconcile.py">Python source ↗</a></div>
+<div class="content">
+<div class="row"><div class="switch" aria-label="Transfer snapshot"><button data-snap="0">Initial snapshot</button><button data-snap="1">After updates</button></div><button id="walletDownload">Export JSON ↓</button></div>
+<div id="counts" aria-live="polite" class="metric"></div>
+<div class="overflow"><table class="numbers" aria-label="Amounts in simulated token units"><thead><tr><th>Invoice</th><th>Due</th><th>Counted</th><th>Difference</th><th>Result</th></tr></thead><tbody id="invoices"></tbody></table></div>
+<p class="sub">Amounts in token units. Only finalized transfers on the expected network, token and recipient count toward the total.</p>
+<div id="change" class="callout"></div>
+<div class="below"><h3>Transfers on hold</h3><p class="sub">Each row represents one event. An exact copy counts once. Conflicting copies stay on hold together.</p>
+<div class="overflow"><table><thead><tr><th>Network / Tx / Log</th><th>Invoice</th><th>Reason</th></tr></thead><tbody id="holds"></tbody></table></div></div>
+<div class="actions"><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/SUPPORT.md">Read the handoff in EN, 中文 or 日本語 ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/wallets.json">Check the input ↗</a></div>
+</div></section>
+<section data-panel="delivery" class="case" hidden>
+<div class="caseTop"><div><h2>Should the worker send the alert again?</h2>
+<p>Three copies of the same market alert arrive. SQLite queues one job. Choose a simulated API response and inspect the worker’s next decision.</p></div><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/delivery.py">Python source ↗</a></div>
+<div class="content">
+<div class="row"><div class="tools"><label for="scenario">Scenario</label><select id="scenario">
+<option value="throttle">Rate limit and recovery</option><option value="timeout">Timeout after sending</option><option value="invalid">Invalid request</option><option value="outage">Extended outage</option></select></div>
+<button id="logDownload">Export JSON ↓</button></div>
+<div class="metric" id="totals" aria-live="polite"></div>
+<div class="row"><h3>Attempt log</h3><button id="step">Step through</button></div>
+<div class="flow" id="flow" aria-live="polite"></div>
+<p id="decision" class="callout"></p><p class="note">Times use a simulated clock. The worker sends no network requests.</p>
+<div class="actions"><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/test_workflows.py">17 payment and webhook tests ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/SUPPORT.md">Timeout checklist ↗</a></div>
+</div></section>
+<aside class="feedback"><div><h3>Have a feed or integration to fix?</h3><p>Share a redacted sample, the expected result and what went wrong. Please leave out keys and credentials.</p></div><a href="https://cryptojobslist.com/@pyfeedlab" class="cta">Contact on CryptoJobsList ↗</a></aside>
+</main><footer><span>PyFeed Lab · Independent work samples with synthetic data</span><a href="https://github.com/PanDevWeb3/market-data-lab">Code, tests and setup ↗</a></footer>
 <script>
-const bundles=/* BEGIN DATA */{"BTC-USD":{"incoming":{"symbol":"BTC-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":43,"values":["96314.00","96304.00","96268.00","96215.00","96218.00","96270.00","96351.00","96328.00","96374.00",null,null,"96444.00","96544.00","96596.00","96503.00","96607.00","96575.00","96649.00","96558.00","96575.00","96519.00","96462.00",null,"96538.00","96485.00","96455.00","96527.00",null,"96671.00","96725.00","96645.00","96580.00",null,"96740.00","96653.00","96668.00","96645.00","96738.00","96698.00","96621.00","96711.00","96708.00","96800.00","96826.00","96763.00","96810.00","96886.00","96795.00"],"issues":[{"kind":"missing","slot":9},{"kind":"missing","slot":10},{"kind":"duplicate","slot":14,"line":15},{"kind":"invalid","slot":22,"line":23},{"kind":"conflict","slot":27},{"kind":"missing","slot":32},{"kind":"duplicate","slot":38,"line":40}]},"reference":{"symbol":"BTC-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":48,"values":["96314.00","96304.00","96268.00","96215.00","96218.00","96270.00","96351.00","96328.00","96374.00","96349.00","96352.00","96444.00","96544.00","96596.00","96503.00","96607.00","96575.00","96649.00","96558.00","96575.00","96519.00","96462.00","96552.00","96538.00","96485.00","96455.00","96527.00","96608.00","96671.00","96725.00","96645.00","96580.00","96685.00","96740.00","96653.00","96668.00","96645.00","96738.00","96698.00","96621.00","96711.00","96708.00","96800.00","96826.00","96763.00","96810.00","96886.00","96795.00"],"issues":[]},"events":[{"time":"2026-12-01T04:00:00Z","symbol":"BTC-USD","state":"HEALTHY","count":0},{"time":"2026-12-01T04:01:00Z","symbol":"BTC-USD","state":"WATCH","count":7},{"time":"2026-12-01T04:02:00Z","symbol":"BTC-USD","state":"OPEN","count":7},{"time":"2026-12-01T04:03:00Z","symbol":"BTC-USD","state":"MUTED","count":7},{"time":"2026-12-01T04:04:00Z","symbol":"BTC-USD","state":"RESOLVED","count":0},{"time":"2026-12-01T04:05:00Z","symbol":"BTC-USD","state":"HEALTHY","count":0}]},"ETH-USD":{"incoming":{"symbol":"ETH-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":44,"values":["3289.08","3285.06","3279.72","3285.36","3283.86","3281.88","3279.60",null,"3281.58","3277.44","3282.12","3287.76","3290.40","3286.02","3289.38","3290.16","3284.94","3279.66",null,"3272.94","3270.78","3272.82","3276.36","3271.02","3273.90",null,"3276.48","3280.74","3285.78","3288.42","3289.14","3286.80","3287.94","3291.24","3289.80","3296.52","3290.88","3296.82","3303.48",null,"3305.16","3305.94","3305.46","3304.02","3300.66","3298.26","3304.26","3303.72"],"issues":[{"kind":"missing","slot":7},{"kind":"duplicate","slot":12,"line":62},{"kind":"invalid","slot":18,"line":68},{"kind":"missing","slot":25},{"kind":"conflict","slot":39}]},"reference":{"symbol":"ETH-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":48,"values":["3289.08","3285.06","3279.72","3285.36","3283.86","3281.88","3279.60","3276.00","3281.58","3277.44","3282.12","3287.76","3290.40","3286.02","3289.38","3290.16","3284.94","3279.66","3275.34","3272.94","3270.78","3272.82","3276.36","3271.02","3273.90","3271.20","3276.48","3280.74","3285.78","3288.42","3289.14","3286.80","3287.94","3291.24","3289.80","3296.52","3290.88","3296.82","3303.48","3300.18","3305.16","3305.94","3305.46","3304.02","3300.66","3298.26","3304.26","3303.72"],"issues":[]},"events":[{"time":"2026-12-01T04:00:00Z","symbol":"ETH-USD","state":"HEALTHY","count":0},{"time":"2026-12-01T04:01:00Z","symbol":"ETH-USD","state":"WATCH","count":5},{"time":"2026-12-01T04:02:00Z","symbol":"ETH-USD","state":"OPEN","count":5},{"time":"2026-12-01T04:03:00Z","symbol":"ETH-USD","state":"MUTED","count":5},{"time":"2026-12-01T04:04:00Z","symbol":"ETH-USD","state":"RESOLVED","count":0},{"time":"2026-12-01T04:05:00Z","symbol":"ETH-USD","state":"HEALTHY","count":0}]}}/* END DATA */;
+const bundles=/* BEGIN DATA */{"BTC-USD":{"incoming":{"symbol":"BTC-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":43,"values":["96314.00","96304.00","96268.00","96215.00","96218.00","96270.00","96351.00","96328.00","96374.00",null,null,"96444.00","96544.00","96596.00","96503.00","96607.00","96575.00","96649.00","96558.00","96575.00","96519.00","96462.00",null,"96538.00","96485.00","96455.00","96527.00",null,"96671.00","96725.00","96645.00","96580.00",null,"96740.00","96653.00","96668.00","96645.00","96738.00","96698.00","96621.00","96711.00","96708.00","96800.00","96826.00","96763.00","96810.00","96886.00","96795.00"],"issues":[{"kind":"missing","slot":9},{"kind":"missing","slot":10},{"kind":"duplicate","slot":14,"line":15},{"kind":"invalid","slot":22,"line":23},{"kind":"conflict","slot":27},{"kind":"missing","slot":32},{"kind":"duplicate","slot":38,"line":40}]},"reference":{"symbol":"BTC-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":48,"values":["96314.00","96304.00","96268.00","96215.00","96218.00","96270.00","96351.00","96328.00","96374.00","96349.00","96352.00","96444.00","96544.00","96596.00","96503.00","96607.00","96575.00","96649.00","96558.00","96575.00","96519.00","96462.00","96552.00","96538.00","96485.00","96455.00","96527.00","96608.00","96671.00","96725.00","96645.00","96580.00","96685.00","96740.00","96653.00","96668.00","96645.00","96738.00","96698.00","96621.00","96711.00","96708.00","96800.00","96826.00","96763.00","96810.00","96886.00","96795.00"],"issues":[]},"events":[{"time":"2026-12-01T04:00:00Z","symbol":"BTC-USD","state":"HEALTHY","count":0},{"time":"2026-12-01T04:01:00Z","symbol":"BTC-USD","state":"WATCH","count":7},{"time":"2026-12-01T04:02:00Z","symbol":"BTC-USD","state":"OPEN","count":7},{"time":"2026-12-01T04:03:00Z","symbol":"BTC-USD","state":"MUTED","count":7},{"time":"2026-12-01T04:04:00Z","symbol":"BTC-USD","state":"RESOLVED","count":0},{"time":"2026-12-01T04:05:00Z","symbol":"BTC-USD","state":"HEALTHY","count":0}]},"ETH-USD":{"incoming":{"symbol":"ETH-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":44,"values":["3289.08","3285.06","3279.72","3285.36","3283.86","3281.88","3279.60",null,"3281.58","3277.44","3282.12","3287.76","3290.40","3286.02","3289.38","3290.16","3284.94","3279.66",null,"3272.94","3270.78","3272.82","3276.36","3271.02","3273.90",null,"3276.48","3280.74","3285.78","3288.42","3289.14","3286.80","3287.94","3291.24","3289.80","3296.52","3290.88","3296.82","3303.48",null,"3305.16","3305.94","3305.46","3304.02","3300.66","3298.26","3304.26","3303.72"],"issues":[{"kind":"missing","slot":7},{"kind":"duplicate","slot":12,"line":62},{"kind":"invalid","slot":18,"line":68},{"kind":"missing","slot":25},{"kind":"conflict","slot":39}]},"reference":{"symbol":"ETH-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":48,"values":["3289.08","3285.06","3279.72","3285.36","3283.86","3281.88","3279.60","3276.00","3281.58","3277.44","3282.12","3287.76","3290.40","3286.02","3289.38","3290.16","3284.94","3279.66","3275.34","3272.94","3270.78","3272.82","3276.36","3271.02","3273.90","3271.20","3276.48","3280.74","3285.78","3288.42","3289.14","3286.80","3287.94","3291.24","3289.80","3296.52","3290.88","3296.82","3303.48","3300.18","3305.16","3305.94","3305.46","3304.02","3300.66","3298.26","3304.26","3303.72"],"issues":[]},"events":[{"time":"2026-12-01T04:00:00Z","symbol":"ETH-USD","state":"HEALTHY","count":0},{"time":"2026-12-01T04:01:00Z","symbol":"ETH-USD","state":"WATCH","count":5},{"time":"2026-12-01T04:02:00Z","symbol":"ETH-USD","state":"OPEN","count":5},{"time":"2026-12-01T04:03:00Z","symbol":"ETH-USD","state":"MUTED","count":5},{"time":"2026-12-01T04:04:00Z","symbol":"ETH-USD","state":"RESOLVED","count":0},{"time":"2026-12-01T04:05:00Z","symbol":"ETH-USD","state":"HEALTHY","count":0}]},"wallets":[{"input_rows":12,"duplicates":1,"holds":[{"event":"another-net/T08/0","reason":"Wrong destination or asset","invoice":"INV-306"},{"event":"base/T04/0","reason":"Awaiting finality","invoice":"INV-304"},{"event":"base/T06/0","reason":"Wrong destination or asset","invoice":"INV-306"},{"event":"base/T07/0","reason":"Conflicting copies"},{"event":"base/T09/0","reason":"Unknown invoice","invoice":"INV-999"}],"matched":2,"invoices":[{"invoice":"INV-301","due":"125","received":"125","difference":"0","status":"Matched","events":["base/T01/0"]},{"invoice":"INV-302","due":"80","received":"80","difference":"0","status":"Matched","events":["base/T02/0","base/T02/1"]},{"invoice":"INV-303","due":"200","received":"185","difference":"-15","status":"Short","events":["base/T03/0"]},{"invoice":"INV-304","due":"90","received":"0","difference":"-90","status":"Absent","events":[]},{"invoice":"INV-305","due":"45","received":"45.000001","difference":"0.000001","status":"Excess","events":["base/T05/0"]},{"invoice":"INV-306","due":"60","received":"0","difference":"-60","status":"Absent","events":[]}]},{"input_rows":13,"duplicates":1,"holds":[{"event":"another-net/T08/0","reason":"Wrong destination or asset","invoice":"INV-306"},{"event":"base/T06/0","reason":"Wrong destination or asset","invoice":"INV-306"},{"event":"base/T07/0","reason":"Conflicting copies"},{"event":"base/T09/0","reason":"Unknown invoice","invoice":"INV-999"}],"matched":4,"invoices":[{"invoice":"INV-301","due":"125","received":"125","difference":"0","status":"Matched","events":["base/T01/0"]},{"invoice":"INV-302","due":"80","received":"80","difference":"0","status":"Matched","events":["base/T02/0","base/T02/1"]},{"invoice":"INV-303","due":"200","received":"200","difference":"0","status":"Matched","events":["base/T03/0","base/T10/0"]},{"invoice":"INV-304","due":"90","received":"90","difference":"0","status":"Matched","events":["base/T04/0"]},{"invoice":"INV-305","due":"45","received":"45.000001","difference":"0.000001","status":"Excess","events":["base/T05/0"]},{"invoice":"INV-306","due":"60","received":"0","difference":"-60","status":"Absent","events":[]}]}],"delivery":{"throttle":{"requests":3,"queued":1,"history":[{"time":0,"attempt":1,"http":429,"state":"Retry","wait":3},{"time":3,"attempt":2,"http":503,"state":"Retry","wait":2},{"time":5,"attempt":3,"http":200,"state":"Delivered","wait":0}]},"timeout":{"requests":3,"queued":1,"history":[{"time":0,"attempt":1,"http":null,"state":"Review","wait":0}]},"invalid":{"requests":3,"queued":1,"history":[{"time":0,"attempt":1,"http":400,"state":"Stopped","wait":0}]},"outage":{"requests":3,"queued":1,"history":[{"time":0,"attempt":1,"http":503,"state":"Retry","wait":1},{"time":1,"attempt":2,"http":503,"state":"Retry","wait":2},{"time":3,"attempt":3,"http":503,"state":"Retry","wait":4},{"time":7,"attempt":4,"http":503,"state":"Stopped","wait":0}]}}}/* END DATA */;
 const el=id=>document.getElementById(id);
 let symbol='BTC-USD',source='incoming',timer=null;
 const clock=i=>'0'+Math.floor(i/12)+':'+String(i%12*5).padStart(2,'0');
@@ -40,7 +217,7 @@ function draw(){
  const plot=el('plot'),w=Math.max(280,Math.round(plot.getBoundingClientRect().width)),h=w<600?190:230;
  const prices=values.filter(v=>v!==null).map(Number),low=Math.min(...prices),hi=Math.max(...prices);
  const X=i=>64+i*(w-86)/47,Y=n=>h-35-(n-low)*(h-58)/(hi-low||1);
- let s='<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#658bff" stop-opacity=".28"/><stop offset="1" stop-color="#658bff" stop-opacity=".01"/></linearGradient></defs>';
+ let s='<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#46b8a1" stop-opacity=".28"/><stop offset="1" stop-color="#46b8a1" stop-opacity=".01"/></linearGradient></defs>';
  for(let i=0;i<=3;i++){
    const v=low+i*(hi-low)/3, y=Y(v);
    s+='<path d="M64 '+y+' H'+(w-12)+'" stroke="#e4e9f1"/><text x="55" text-anchor="end" y="'+(y+4)+'">'+fmt(Math.round(v))+'</text>';
@@ -50,13 +227,13 @@ function draw(){
  function finish(){
    if(!run.length)return;
    let line=run.map(i=>X(i)+','+Y(+values[i])).join(' ');
-   s+='<polygon fill="url(#fill)" points="'+X(run[0])+','+(h-30)+' '+line+' '+X(run.at(-1))+','+(h-30)+'"/><polyline points="'+line+'" stroke="#2855df" stroke-width="2.5" fill="none" stroke-linejoin="round"/>';run=[];
+   s+='<polygon fill="url(#fill)" points="'+X(run[0])+','+(h-30)+' '+line+' '+X(run.at(-1))+','+(h-30)+'"/><polyline points="'+line+'" stroke="#007b70" stroke-width="2.5" fill="none" stroke-linejoin="round"/>';run=[];
  }
  values.forEach((v,i)=>{if(v===null)finish();else run.push(i)});finish();
  values.forEach((v,i)=>{
    const issue=issues.find(q=>q.slot===i),x=X(i);
    if(v===null)s+='<rect x="'+(x-Math.max(2,(w-86)/108))+'" y="11" width="'+Math.max(4,(w-86)/54)+'" height="'+(h-40)+'" rx="2" fill="#ffe1d5"/><path stroke="#cf512a" stroke-dasharray="3 4" d="M'+x+' 12V'+(h-30)+'"/>';
-   else s+='<circle cx="'+x+'" cy="'+Y(+v)+'" r="'+(issue?4.8:2.2)+'" fill="'+(issue?'#d39b1e':'#2855df')+'"/>';
+   else s+='<circle cx="'+x+'" cy="'+Y(+v)+'" r="'+(issue?4.8:2.2)+'" fill="'+(issue?'#d39b1e':'#007b70')+'"/>';
    s+='<rect x="'+(x-(w-86)/94)+'" y="5" width="'+((w-86)/47)+'" height="'+(h-30)+'" fill="transparent"><title>'+clock(i)+' UTC · '+(v?'$'+fmt(v):'excluded')+(issue?' · '+issue.kind:'')+'</title></rect>';
  });
  plot.setAttribute('viewBox','0 0 '+w+' '+h);plot.innerHTML=s;
@@ -80,7 +257,56 @@ function render(){
  draw();stop();
 }
 document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{if(b.parentElement.id==='market')symbol=b.dataset.key;else source=b.dataset.key;render()});
-el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(bundles[symbol][source],null,2)],{type:'application/json'}));a.download=symbol+'-'+source+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-window.addEventListener('resize',draw);render();
+function saveJson(data,name){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+el('download').onclick=()=>saveJson(bundles[symbol][source],symbol+'-'+source);
+function stats(id, items){
+ el(id).innerHTML=items.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+}
+let snap=0;
+function showPayments(i){
+ snap=i;
+ document.querySelectorAll('[data-snap]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.snap===i)));
+ const report=bundles.wallets[i];
+ stats('counts',[['Input rows',report.input_rows],['Repeat removed',report.duplicates],['Events on hold',report.holds.length],['Invoices matched',report.matched+' / '+report.invoices.length]]);
+ el('invoices').innerHTML=report.invoices.map(r=>'<tr class="'+(i&&['INV-303','INV-304'].includes(r.invoice)?'latest':'')+'"><td>'+r.invoice+'</td><td>'+r.due+'</td><td>'+r.received+'</td><td>'+r.difference+'</td><td class="'+(r.status==='Matched'?'good':'bad')+'">'+r.status+'</td></tr>').join('');
+ el('change').textContent=i?'INV-303 now includes the final 15 tokens. INV-304 has a confirmed transfer of 90. INV-305 is over by 0.000001 and INV-306 still has no eligible transfer.':'INV-303 is short by 15. INV-304 has a pending transfer of 90. Choose “After updates” to check both invoices again.';
+ el('holds').innerHTML=report.holds.map(r=>'<tr><td>'+r.event+'</td><td>'+(r.invoice||'—')+'</td><td>'+r.reason+'</td></tr>').join('');
+}
+document.querySelectorAll('[data-snap]').forEach(b=>b.onclick=()=>showPayments(+b.dataset.snap));
+el('walletDownload').onclick=()=>saveJson(bundles.wallets[snap],'invoices-'+(snap?'updated':'initial'));
+const explanations={
+ throttle:'The API asked for a three-second pause. The next attempt returned 503, so the worker waited two more seconds before the successful third attempt.',
+ timeout:'The receiver may have accepted the alert. Check its log for event feed-047 before considering a resend. An automatic retry could duplicate the notification.',
+ invalid:'The request failed validation. Inspect the payload against the endpoint schema before submitting a corrected request.',
+ outage:'Four attempts failed over seven simulated seconds. The worker stops and leaves the job available for investigation.'
+};
+let at=0;
+function showDelivery(n){
+ const key=el('scenario').value,report=bundles.delivery[key],log=report.history;
+ at=n||log.length;
+ const e=log[at-1],history=log.slice(0,at);
+ stats('totals',[['Event copies',report.requests],['Jobs queued',report.queued],['Attempts',at],['State',e.state]]);
+ el('step').hidden=log.length===1;
+ el('step').textContent=at===log.length?'Step through':'Next attempt →';
+ el('flow').innerHTML=history.map(r=>'<div class="step '+(r.state==='Delivered'?'done':r.state==='Retry'?'':'hold')+'"><small>Attempt '+r.attempt+' · +'+r.time+'s</small><strong>'+(r.http?'HTTP '+r.http:'Timeout')+'</strong><p>'+(r.wait?'Retry in '+r.wait+'s':r.state)+'</p></div>').join('');
+ el('decision').textContent=e.wait?(e.http===429?'The API requested a delay. ':'The service is unavailable. ')+'The next attempt is due at +'+(e.time+e.wait)+'s.':explanations[key];
+}
+el('scenario').onchange=()=>showDelivery();
+el('step').onclick=()=>showDelivery(at===bundles.delivery[el('scenario').value].history.length?1:at+1);
+el('logDownload').onclick=()=>saveJson(bundles.delivery[el('scenario').value],'webhook-'+el('scenario').value);
+function selectDemo(){
+ const key=['wallets','delivery'].includes(location.hash.slice(1))?location.hash.slice(1):'prices';
+ document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==key);
+ document.querySelectorAll('[data-case]').forEach(a=>a.dataset.case===key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(key==='prices')render();else stop();
+}
+window.addEventListener('resize',()=>{if(el('plot').getBoundingClientRect().width)draw()});
+window.addEventListener('hashchange',selectDemo);
+showPayments(0);showDelivery();selectDemo();
 </script>
-</body></html>
+</body>
+</html>

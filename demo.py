@@ -9,6 +9,8 @@ from pathlib import Path
 
 from feedcheck import audit, stamp, utc
 from incidents import replay, setup
+from reconcile import scenarios
+from delivery import SCENARIOS, simulate
 
 ROOT = Path(__file__).resolve().parent
 START = utc("2026-12-01T00:00:00Z")
@@ -62,6 +64,8 @@ def build():
         events = list(replay(db, checks))
         for symbol, bundle in data.items():
             bundle["events"] = [e for e in events if e["symbol"] == symbol]
+    data["wallets"] = scenarios()
+    data["delivery"] = {kind: simulate(kind) for kind in SCENARIOS}
     target = ROOT / "index.html"
     before, rest = target.read_text(encoding="utf-8").split("/* BEGIN DATA */", 1)
     after = rest.split("/* END DATA */", 1)[1]
