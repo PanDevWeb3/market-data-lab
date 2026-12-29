@@ -4,6 +4,10 @@ I fix broken imports, connect APIs and investigate payment mismatches. I deliver
 
 [Services and estimates](https://pandevweb3.github.io/market-data-lab/#services) · [One-page CV](PyFeed-Lab-Resume.pdf) · [Backend casebook](https://github.com/PanDevWeb3/python-backend-casebook) · [Contact](https://cryptojobslist.com/@pyfeedlab)
 
+[![Python tests](https://github.com/PanDevWeb3/market-data-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/PanDevWeb3/market-data-lab/actions/workflows/ci.yml) · [Run the companion API in Docker](https://github.com/PanDevWeb3/python-backend-casebook/blob/main/HANDOFF.md)
+
+On a push or pull request to main, the test workflow runs the 60 offline checks on Python 3.10, 3.12 and 3.13, checks JavaScript syntax and replays the block audit. The hourly job below checks current provider data separately.
+
 ## Can I trust the latest data?
 
 [![Compare ten recent Bitcoin heights across two public APIs](watch.png)](https://pandevweb3.github.io/market-data-lab/watch.html)
