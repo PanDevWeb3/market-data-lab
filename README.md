@@ -8,6 +8,12 @@ I fix broken imports, connect APIs and investigate payment mismatches. I deliver
 
 On a push or pull request to main, the test workflow runs the 60 offline checks on Python 3.10, 3.12 and 3.13, checks JavaScript syntax and replays the block audit. The hourly job below checks current provider data separately.
 
+## Business automation
+
+[Replay three independent examples](https://pandevweb3.github.io/market-data-lab/automation.html) · [Python source and PostgreSQL checks](https://github.com/PanDevWeb3/business-automation-lab)
+
+See what happens when a CSV arrives twice, a vendor API returns HTTP 429 during recovery or a stock notification times out. The page replays saved results with synthetic business data. The separate business repository has 20 offline tests and a PostgreSQL integration check.
+
 ## Can I trust the latest data?
 
 [![Compare ten recent Bitcoin heights across two public APIs](watch.png)](https://pandevweb3.github.io/market-data-lab/watch.html)

@@ -4,41 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PyFeed Lab · Independent Python backend developer</title>
-<meta name="description" content="I fix broken Python jobs, reconcile missing records and connect APIs. See the live Bitcoin feed monitor, code, tests and project estimates.">
+<meta name="description" content="I fix failed data imports, reconnect order feeds and automate alerts. Review a PostgreSQL replay, a live API monitor and Docker acceptance checks.">
 <link rel="canonical" href="https://pandevweb3.github.io/market-data-lab/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PyFeed Lab · Independent Python backend developer">
-<meta property="og:description" content="I fix broken Python jobs, reconcile missing records and connect APIs. See the live Bitcoin feed monitor, code, tests and project estimates.">
+<meta property="og:description" content="I fix failed data imports, reconnect order feeds and automate alerts. Review a PostgreSQL replay, a live API monitor and Docker acceptance checks.">
 <meta property="og:url" content="https://pandevweb3.github.io/market-data-lab/">
-<meta property="og:image" content="https://pandevweb3.github.io/market-data-lab/watch.png">
+<meta property="og:image" content="https://pandevweb3.github.io/market-data-lab/automation.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Compare ten recent Bitcoin block summaries from two public APIs.">
+<meta property="og:image:alt" content="Seven synthetic rows. Two inserts on the first pass. Zero new inserts on replay.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pandevweb3.github.io/market-data-lab/watch.png">
+<meta name="twitter:image" content="https://pandevweb3.github.io/market-data-lab/automation.png">
 <link rel="icon" type="image/png" href="pyfeed.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 
+<link rel="stylesheet" href="automation.css">
 <script defer src="portfolio.js"></script>
 </head>
 <body>
 <nav aria-label="Main"><a class="word" href="./index.html"><img src="pyfeed.png" width="40" height="40" alt="">PyFeed Lab</a>
-<div class="links"><a class="hideSmall" href="./index.html#work">Work</a><a class="hideSmall" href="#services">Rates</a><a class="hideSmall" href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a><a href="./PyFeed-Lab-Resume.pdf">CV (PDF)</a><a class="cta" href="https://cryptojobslist.com/@pyfeedlab">Contact ↗</a></div></nav>
+<div class="links"><a class="hideSmall" href="./index.html#work">Work</a><a class="hideSmall" href="#services">Rates</a><a class="hideSmall" href="https://github.com/PanDevWeb3">GitHub ↗</a><a href="./PyFeed-Lab-Resume.pdf">CV (PDF)</a><a class="cta" href="https://www.remote3.co/p/pyfeedlab">Contact ↗</a></div></nav>
 <main>
 
 <header class="intro">
 <div><div class="kicker">Independent developer · Japan (JST)</div>
 <h1>Python backend<br>developer <em>for data<br>and APIs.</em></h1>
-<p>I fix broken imports, connect APIs and catch missing payments. Send a failing example and the output you need. I’ll trace the cause, deliver a patch and show you how to verify it.</p>
-<div class="actions"><a class="cta" href="#services">Services and estimates ↓</a><a href="#work">Browse the work ↓</a></div></div>
-<a class="focus" href="watch.html"><img src="watch.png" width="1200" height="630" alt="Can I trust this feed? Compare ten recent Bitcoin block summaries from two public APIs."><div class="row"><span>Featured tool · Public Bitcoin data</span><span>Open live monitor →</span></div></a>
+<p>I fix failed data imports, connect business systems and automate alerts. I’ll reproduce the failure, test the fix and hand over code you can run.</p>
+<div class="actions"><a class="cta" href="#services">Services and rates ↓</a><a href="watch.html">Live Bitcoin monitor →</a></div></div>
+<a class="focus" href="automation.html"><img src="automation.png" width="1200" height="630" alt="Run the import twice. Seven sample rows, two inserts and zero additional inserts on replay."><div class="row"><span>Featured · PostgreSQL 16</span><span>Replay the import →</span></div></a>
 </header>
 <section class="band" aria-label="Technical background">
-<div><strong>Python · SQL · REST APIs</strong><span>Remote, part-time contracts · $30/hour</span></div>
-<div><strong>60 automated tests</strong><span>Feed gaps, failed requests and recovery</span></div>
+<div><strong>Python · PostgreSQL · REST APIs</strong><span>Remote, part-time · USD 30/hour</span></div>
+<div><strong>Docker · GitHub Actions</strong><span><a href="https://github.com/PanDevWeb3/python-backend-casebook/blob/main/HANDOFF.md">Verify the API in seven checks ↗</a></span></div>
 <div><strong>Chinese · English · Japanese</strong><span>Written communication · Chinese calls only</span></div>
 </section>
-<section id="work" class="work">
-<div class="row"><h2>Problems I solve</h2><a href="https://github.com/PanDevWeb3/market-data-lab">Source and tests ↗</a></div>
+<section class="work" id="work"><div class="row"><h2>Business automation</h2><a href="https://github.com/PanDevWeb3/business-automation-lab">Code and tests ↗</a></div>
+<p class="scope">Three independent cases with synthetic data. Compare the results before and after a failure. Each case includes a test you can repeat.</p>
+<div class="trio">
+<a href="automation.html#csv"><small>01 / PostgreSQL</small><h3>Load a file twice</h3><p>Keep valid rows, flag conflicting IDs and prevent repeat inserts.</p><b>Inspect the rejects →</b></a>
+<a href="automation.html#orders"><small>02 / REST API</small><h3>Resume a stalled sync</h3><p>Recover from a rate limit without losing a page or counting an order twice.</p><b>Trace the restart →</b></a>
+<a href="automation.html#stock"><small>03 / Telegram</small><h3>Quiet a noisy alert</h3><p>Notify on a stock change. Hold an uncertain delivery for review.</p><b>Review the queue →</b></a>
+</div></section>
+<section class="work" id="web3"><div class="row"><h2>Web3 data and payment tools</h2><a href="https://github.com/PanDevWeb3/market-data-lab">60 automated tests ↗</a></div>
+<a class="liveRow" href="watch.html"><span><small>Live tool · Public APIs</small><h3>Do both Bitcoin feeds agree?</h3><p>Compare the ten latest block summaries from Blockstream and mempool.space, then export the evidence.</p></span><b>Open live monitor →</b></a>
 <div class="caseGrid samples">
 <a class="caseLink" href="bitcoin.html"><img alt="" src="bitcoin.png" width="1200" height="630"><div><h3>Why is the total off?</h3><p>I summed transaction counts from 60 public block summaries. A simulated duplicate hid one missing height and reduced the total by 722.</p><span>Inspect the block export →</span></div></a>
 <a class="caseLink" href="payments.html"><img alt="" src="payments.png" width="1200" height="630"><div><h3>Which invoices are still open?</h3><p>Match simulated transfers with six invoices using integer amounts. Isolate an excess of 0.000001 tokens and a pending payment.</p><span>Reconcile two snapshots →</span></div></a>
@@ -50,8 +58,8 @@
 <article class="job">
 <small>PyFeed Lab · Dec 2026 · Remote, Japan</small>
 <h3>Python Backend Developer | Data Pipelines &amp; API Integration</h3>
-<p>I built a two-provider Bitcoin feed monitor and a restartable Python importer. A block timestamp went backwards in the historical data. Resuming by time would have skipped two heights, so I checkpointed by height and tested recovery after an interrupted page.</p>
-<div class="actions"><a href="watch.html">Live monitor →</a><a href="https://github.com/PanDevWeb3/market-data-lab/actions/workflows/bitcoin.yml">Hourly Python checks ↗</a><a href="https://github.com/PanDevWeb3/python-backend-casebook">Backend casebook ↗</a><a href="./PyFeed-Lab-Resume.pdf">One-page CV</a></div>
+<p>I tested a replay-safe CSV loader on PostgreSQL 16 and packaged a read-only JSON API in Docker. I also built a two-provider Bitcoin monitor and a restartable importer. A block timestamp went backwards in the historical data. Resuming by time would have skipped two heights, so I checkpointed by height and tested recovery after an interrupted page.</p>
+<div class="actions"><a href="automation.html">Business cases →</a><a href="watch.html">Live monitor →</a><a href="https://github.com/PanDevWeb3/market-data-lab/actions/workflows/bitcoin.yml">Hourly Python checks ↗</a><a href="https://github.com/PanDevWeb3/python-backend-casebook">Backend casebook ↗</a><a href="./PyFeed-Lab-Resume.pdf">One-page CV</a></div>
 </article>
 <div class="sourcebox">
 <article id="pipeline"><small>Independent project · Data ingestion</small><h3>Crypto market data pipeline</h3><p>I built a Python pipeline for BTC and ETH prices, funding rates and indicators. It merges rows by timestamp and checks for gaps, repeats and empty values before updating the dataset. I tested failures with mocked API responses.</p><a href="market.html">Related simulation · feed validation →</a></article>
@@ -61,10 +69,10 @@
 <div class="row"><h2>Services and estimates</h2><strong>USD 30 / hour</strong></div>
 <p class="scope">Example budgets for small, defined tasks. I’ll confirm the inputs, acceptance criteria and estimated hours in writing before starting. Hosting, vendor fees and ongoing support are separate.</p>
 <dl class="offers">
-<div><dt>Fix a Python job <b>$60–150</b></dt><dd>One reproducible error, a focused patch and a regression test. <a href="bitcoin.html">See a failed import →</a></dd></div>
+<div><dt>Fix a Python job <b>$60–150</b></dt><dd>One reproducible error, a focused patch and a regression test. <a href="automation.html#csv">See a failed import →</a></dd></div>
 <div><dt>Connect one REST API <b>$150–300</b></dt><dd>One endpoint, response validation, retry handling and a runnable example. <a href="watch.html">See a live integration →</a></dd></div>
 <div><dt>Reconcile a dataset <b>$150–450</b></dt><dd>Two agreed input formats, a repeatable matcher and an exception report. <a href="payments.html">See the invoice example →</a></dd></div>
-<div><dt>Set up Telegram alerts <b>$180–450</b></dt><dd>One scheduled check, a notification rule and a recovery guide. <a href="#monitor">Read the project summary ↑</a></dd></div>
+<div><dt>Set up Telegram alerts <b>$180–450</b></dt><dd>One scheduled check, a notification rule and a recovery guide. <a href="automation.html#stock">See the alert simulation →</a></dd></div>
 <div><dt>Test an integration <b>$150–300</b></dt><dd>One workflow, fixtures for success and failure, repeatable tests and a short report. <a href="webhooks.html">See the retry cases →</a></dd></div>
 </dl>
 </section>
@@ -72,5 +80,5 @@
 <div class="reply"><div class="switch" aria-label="Reply language"><button data-language="en" aria-pressed="true">English</button><button data-language="zh" lang="zh">中文</button><button data-language="ja" lang="ja">日本語</button></div><p id="replyText" aria-live="polite">I can see your transfer of 90 tokens for INV-304. The network confirmation is still pending. Please don’t send a second payment. I’ll check again after the next update and let you know when it clears.</p></div></section>
 <aside class="feedback"><div><h3>What should your Python job do?</h3><p>Send a redacted input, actual result, expected output and deadline. Leave out keys and personal data. You can also reach me on <a href="https://www.remote3.co/p/pyfeedlab" style="color:white">Remote3</a>.</p></div><a href="https://cryptojobslist.com/@pyfeedlab" class="cta">Contact on CryptoJobsList ↗</a></aside>
 </main>
-<footer><span>PyFeed Lab · Japan (JST) · Remote, part-time</span><div class="links"><a href="https://superteam.fun/earn/t/pyfeedlab">Superteam ↗</a><a href="https://www.remote3.co/p/pyfeedlab">Remote3 ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a></div></footer>
+<footer><span>PyFeed Lab · Japan (JST) · Remote, part-time</span><div class="links"><a href="https://superteam.fun/earn/t/pyfeedlab">Superteam ↗</a><a href="https://www.remote3.co/p/pyfeedlab">Remote3 ↗</a><a href="https://github.com/PanDevWeb3">GitHub ↗</a></div></footer>
 </body></html>
