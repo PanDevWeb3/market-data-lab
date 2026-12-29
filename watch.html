@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyFeed Lab · Bitcoin feed monitor</title>
+<meta name="description" content="Compare the latest Bitcoin block summaries from two public APIs. See different tips, stale timestamps and provider failures.">
+<link rel="canonical" href="https://pandevweb3.github.io/market-data-lab/watch.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PyFeed Lab · Bitcoin feed monitor">
+<meta property="og:description" content="Compare the latest Bitcoin block summaries from two public APIs. See different tips, stale timestamps and provider failures.">
+<meta property="og:url" content="https://pandevweb3.github.io/market-data-lab/watch.html">
+<meta property="og:image" content="https://pandevweb3.github.io/market-data-lab/watch.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A side-by-side check of two Bitcoin data feeds.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pandevweb3.github.io/market-data-lab/watch.png">
+<link rel="icon" type="image/png" href="pyfeed.png">
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="watch.css">
+<script defer src="watch.js"></script>
+</head>
+<body>
+<nav aria-label="Main"><a class="word" href="./index.html"><img src="pyfeed.png" width="40" height="40" alt="">PyFeed Lab</a>
+<div class="links"><a class="hideSmall" href="./index.html#services">Services</a><a class="hideSmall" href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a><a href="./PyFeed-Lab-Resume.pdf">CV (PDF)</a><a class="cta" href="https://cryptojobslist.com/@pyfeedlab">Contact ↗</a></div></nav>
+<main>
+
+
+<header class="monitorHead">
+<div><a href="index.html">← Portfolio</a><h1>Bitcoin feed monitor</h1>
+<p>Can a dashboard use the latest block count? Compare two providers before publishing.</p></div>
+<div class="actions"><button id="pause" aria-pressed="false">Pause</button><button class="cta" id="refresh">Check now</button></div>
+</header>
+<noscript>Enable JavaScript for live checks or read the <a href="https://github.com/PanDevWeb3/market-data-lab/actions/workflows/bitcoin.yml">hourly Python runs</a>.</noscript>
+<section id="screen" aria-label="Latest comparison">
+<div class="statusRow"><small id="state">Checking feeds</small><span id="last">Waiting for two public APIs</span></div>
+<h2 id="decision" role="status">Requesting recent blocks…</h2>
+<p id="reason">Comparing height, block ID, timestamp and transaction count.</p>
+<div class="providers">
+<article><div class="provider"><a href="https://blockstream.info/api/blocks">Blockstream ↗</a><span id="ms0">—</span></div><strong id="tip0">—</strong><span id="detail0">Waiting for data</span></article>
+<article><div class="provider"><a href="https://mempool.space/api/blocks">mempool.space ↗</a><span id="ms1">—</span></div><strong id="tip1">—</strong><span id="detail1">Waiting for data</span></article>
+</div>
+<div class="statusRow"><span id="clock">Checks every 60 seconds while visible</span><span id="prior"></span></div>
+</section>
+<section class="work" aria-label="Comparison details">
+<div class="row"><h2>Recent heights</h2><button id="export" disabled>Download JSON ↓</button></div>
+<p id="caption">Waiting for results</p>
+<div class="comparison"><table><thead><tr><th>Height</th><th>Blockstream · tx</th><th>mempool.space · tx</th><th>Summary</th></tr></thead><tbody id="heights"></tbody></table></div>
+</section>
+<div class="sourcebox">
+<article><h3>What triggers review?</h3><p>Each source must return ten consecutive heights. A different block ID, timestamp or count at a shared height needs investigation. A brief tip difference can be normal propagation. A block timestamp older than an hour or over ten minutes ahead prompts review, even when both feeds agree.</p><a href="bitcoin.html">Replay a historical export error →</a></article>
+<article><h3>How do checks run?</h3><p>This page reads both public APIs directly while visible. Each request times out after ten seconds. Separately, a Python job compares the feeds hourly on GitHub Actions. Check its summary for the result. No wallet or API key is needed.</p><div class="actions"><a href="https://github.com/PanDevWeb3/market-data-lab/actions/workflows/bitcoin.yml">Python runs ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/watch.py">Code ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/test_watch.py">Tests ↗</a></div></article>
+</div>
+<aside class="feedback"><div><h3>Need a check like this for your API?</h3><p>Share the public documentation, a sample response and the condition that should trigger review.</p></div><a class="cta" href="index.html#services">See services and estimates →</a></aside>
+</main>
+<footer><span>PyFeed Lab · Japan (JST) · Remote, part-time</span><div class="links"><a href="https://superteam.fun/earn/t/pyfeedlab">Superteam ↗</a><a href="https://www.remote3.co/p/pyfeedlab">Remote3 ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a></div></footer>
+</body></html>

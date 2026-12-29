@@ -1,0 +1,25 @@
+.monitorHead,.statusRow,.provider{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.monitorHead{margin:30px 0 24px}.monitorHead h1{font-size:clamp(34px,4.3vw,54px);margin:13px 0 10px}
+.monitorHead p,.work p{color:var(--sub);font-size:16px}
+#screen{background:#151831;color:white;padding:clamp(17px,3vw,34px);border-radius:20px}
+#screen h2{font-size:clamp(25px,3.3vw,42px);margin:21px 0 8px;letter-spacing:-.04em;line-height:1.16}
+#screen p{color:#dce1f8;max-width:810px;font-size:16px}
+#state{border-radius:30px;padding:6px 14px;background:#bcb5ff;color:#151831;font-weight:700}
+#screen[data-state="aligned"] #state{background:var(--mint)}
+#screen[data-state="review"] #state,#screen[data-state="unavailable"] #state{background:#ffac7e}
+.statusRow,.provider span{font:13px/1.5 var(--code);color:#bbc3e3}
+.providers{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:26px 0 18px}
+.providers article{background:#262a49;border-radius:13px;padding:18px 22px;min-width:0}
+.provider a{font-size:16px;color:#cecbff;text-decoration:none}
+.providers strong{font-size:clamp(27px,3.2vw,41px);letter-spacing:-.045em;line-height:1.15;display:block;margin:12px 0 6px;font-variant-numeric:tabular-nums}
+.providers article>span{color:#d5d9ee;font-size:14px}
+.work p{margin:11px 0 17px}
+.comparison{overflow:auto;border-radius:14px;border:1px solid var(--line);background:white}
+.comparison table{width:100%;border-collapse:collapse;min-width:540px}
+.comparison th,.comparison td{font:14px/1.45 var(--code);text-align:right;padding:12px 17px}
+.comparison th{background:#eff0fa;font-weight:600;letter-spacing:0;text-transform:none}
+.comparison :is(th,td):first-child{text-align:left}
+.comparison tr:last-child td{border-bottom:none}
+.comparison .matched{color:#1b7357}.comparison .warn{color:var(--rust)}
+button:disabled{opacity:.65;cursor:wait}
+@media(max-width:690px){.providers{grid-template-columns:1fr;gap:10px;margin:18px 0}.providers article{padding:15px}.work .row{flex-wrap:wrap}.statusRow{font-size:12px;gap:7px}.monitorHead{margin-top:22px}}

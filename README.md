@@ -1,14 +1,40 @@
-# PyFeed Lab · Python for Web3 data and APIs
+# PyFeed Lab · Independent Python backend developer
 
-I investigate missing records, reconcile transfers and test API failure modes. Available for remote, part-time work from Japan. Written support in Chinese, English and Japanese. Calls in Chinese only.
+I fix broken imports, connect APIs and investigate payment mismatches. I deliver a reproducible example, a tested change and a short recovery guide. Remote, part-time from Japan at **USD 30/hour**. Written Chinese, English and Japanese. Calls in Chinese only.
 
-[Interactive portfolio](https://pandevweb3.github.io/market-data-lab/) · [One-page CV](PyFeed-Lab-Resume.pdf) · [Trilingual support sample](SUPPORT.md) · [Contact](https://cryptojobslist.com/@pyfeedlab)
+[Services and estimates](https://pandevweb3.github.io/market-data-lab/#services) · [One-page CV](PyFeed-Lab-Resume.pdf) · [Backend casebook](https://github.com/PanDevWeb3/python-backend-casebook) · [Contact](https://cryptojobslist.com/@pyfeedlab)
 
-## Featured investigation
+## Can I trust the latest data?
+
+[![Compare ten recent Bitcoin heights across two public APIs](watch.png)](https://pandevweb3.github.io/market-data-lab/watch.html)
+
+[Live dashboard](https://pandevweb3.github.io/market-data-lab/watch.html) · [Hourly Python runs](https://github.com/PanDevWeb3/market-data-lab/actions/workflows/bitcoin.yml) · [Python](watch.py) · [15 offline tests](test_watch.py)
+
+A dashboard owner needs to know whether a count is safe to display. I compare the ten most recent block summaries from [Blockstream](https://blockstream.info/api/blocks) and [mempool.space](https://mempool.space/api/blocks). The monitor checks the height, block ID, timestamp and transaction count. It does not inspect individual transactions or verify consensus.
+
+| Result | Next action |
+| --- | --- |
+| Aligned | All ten heights agree on the four fields with no time warning. Use the latest snapshot for display. |
+| Review | Wait for a second source or a lagging tip. Inspect the JSON before accepting a conflicting row. A block timestamp over an hour old or over ten minutes ahead prompts review. A long interval alone does not prove an outage. |
+| Unavailable | Neither source produced a valid window. Hold the update and investigate provider access. |
+
+Run from a checkout with Python 3.10+ and the standard library.
+
+```sh
+python -m unittest -v test_watch
+python watch.py --summary check.md
+python watch.py --strict
+```
+
+Each invocation makes two concurrent read-only HTTPS requests with ten-second socket timeouts. The CLI writes JSON to standard output and can append a Markdown summary. Exit 2 means no data. Review flags exit 1 with `--strict` and 0 otherwise.
+
+The [workflow](.github/workflows/bitcoin.yml) runs the offline checks before requesting data on an hourly schedule. Open a run summary to see the actual status. A successful run may still report a review flag. The browser independently requests both APIs once per minute while visible. After failures, it waits two, four, then eight minutes. Pause or export a report for investigation. Neither component requires a wallet or a private key.
+
+## How can a complete export have the wrong total?
 
 [![An audit of 60 Bitcoin blocks. A simulated duplicate masks a missing height.](bitcoin.png)](https://pandevweb3.github.io/market-data-lab/bitcoin.html)
 
-A Bitcoin export contains **60 rows**. A replayed page boundary replaces one height with a duplicate and hides a **722-transaction shortfall**. A separate block with just one transaction looks suspicious but agrees across two public sources.
+I summed the transaction counts in **60 public block summaries** to get 226,616. A replayed page boundary replaces one height with a duplicate and hides a **722-transaction shortfall**. A separate block with just one transaction looks suspicious but agrees across two public sources.
 
 [Switch between the exports](https://pandevweb3.github.io/market-data-lab/bitcoin.html) · [Incident report](AUDIT.md) · [Public source snapshot](blocks.csv) · [10 tests](test_blocks.py)
 
@@ -33,7 +59,7 @@ python -m unittest -v
 python demo.py
 ```
 
-The 45 tests include [10 block checks](test_blocks.py), [18 feed and incident tests](test_lab.py) and [17 payment and webhook tests](test_workflows.py). The generator rebuilds the CSV fixtures, [checks.json](checks.json) and [reports.js](reports.js), which supplies the browser demos.
+The 60 tests include [15 live-feed monitor tests](test_watch.py), [10 block checks](test_blocks.py), [18 feed and incident tests](test_lab.py) and [17 payment and webhook tests](test_workflows.py). The generator rebuilds the CSV fixtures, [checks.json](checks.json) and [reports.js](reports.js), which supplies the browser demos.
 
 ### 1. Match token transfers to invoices
 
