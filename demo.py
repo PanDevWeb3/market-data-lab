@@ -10,6 +10,7 @@ from pathlib import Path
 from feedcheck import audit, stamp, utc
 from incidents import replay, setup
 from reconcile import scenarios
+from block_audit import scenarios as block_scenarios
 from delivery import SCENARIOS, simulate
 
 ROOT = Path(__file__).resolve().parent
@@ -66,12 +67,9 @@ def build():
             bundle["events"] = [e for e in events if e["symbol"] == symbol]
     data["wallets"] = scenarios()
     data["delivery"] = {kind: simulate(kind) for kind in SCENARIOS}
-    target = ROOT / "index.html"
-    before, rest = target.read_text(encoding="utf-8").split("/* BEGIN DATA */", 1)
-    after = rest.split("/* END DATA */", 1)[1]
+    data["blocks"] = block_scenarios()
     payload = json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
-    target.write_text(before + "/* BEGIN DATA */" + payload + "/* END DATA */" + after,
-                      encoding="utf-8", newline="\n")
+    (ROOT / "reports.js").write_text("const bundles=" + payload + ";\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

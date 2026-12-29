@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When to retry · PyFeed Lab</title>
+<meta name="description" content="Replay rate limits, outages and ambiguous timeouts in a Python and SQLite webhook worker.">
+<link rel="canonical" href="https://pandevweb3.github.io/market-data-lab/webhooks.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When to retry · PyFeed Lab">
+<meta property="og:description" content="Replay rate limits, outages and ambiguous timeouts in a Python and SQLite webhook worker.">
+<meta property="og:url" content="https://pandevweb3.github.io/market-data-lab/webhooks.html">
+<meta property="og:image" content="https://pandevweb3.github.io/market-data-lab/webhooks.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Replay rate limits, outages and ambiguous timeouts in a Python and SQLite webhook worker.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pandevweb3.github.io/market-data-lab/webhooks.png">
+<link rel="icon" type="image/png" href="pyfeed.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="reports.js"></script>
+<script defer src="portfolio.js"></script>
+</head>
+<body>
+<nav aria-label="Main"><a class="word" href="./index.html"><img src="pyfeed.png" width="40" height="40" alt="">PyFeed Lab</a>
+<div class="links"><a class="hideSmall" href="./index.html#work">Work</a><a class="hideSmall" href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a><a href="./PyFeed-Lab-Resume.pdf">CV (PDF)</a><a class="cta" href="https://cryptojobslist.com/@pyfeedlab">Contact ↗</a></div></nav>
+<main>
+<div class="strip"><a href="index.html">← Overview</a><a href="bitcoin.html" >Bitcoin audit</a><a href="payments.html" >Payments</a><a href="webhooks.html" aria-current="page">Webhooks</a><a href="market.html" >Price feeds</a></div><noscript>Enable JavaScript to interact with the data. <a href="https://github.com/PanDevWeb3/market-data-lab">Read the results on GitHub</a>.</noscript>
+<section data-panel="delivery" class="case">
+<div class="caseTop"><div><small>03 / Simulated API responses</small><h1>Should the worker send the alert again?</h1>
+<p>Three copies of the same market alert arrive. SQLite queues one job. Choose a simulated API response and inspect the worker’s next decision.</p></div><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/delivery.py">Python source ↗</a></div>
+<div class="content">
+<div class="row"><div class="tools"><label for="scenario">Scenario</label><select id="scenario">
+<option value="throttle">Rate limit and recovery</option><option value="timeout">Timeout after sending</option><option value="invalid">Invalid request</option><option value="outage">Extended outage</option></select></div>
+<button id="logDownload">Export JSON ↓</button></div>
+<div class="metric" id="totals" aria-live="polite"></div>
+<div class="row"><h3>Attempt log</h3><button id="step">Step through</button></div>
+<div class="flow" id="flow" aria-live="polite"></div>
+<p id="decision" class="callout"></p><p class="note">Times use a simulated clock. The worker sends no network requests.</p>
+<div class="actions"><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/test_workflows.py">17 payment and webhook tests ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/SUPPORT.md">Timeout checklist ↗</a></div>
+</div></section>
+<section class="sourcebox"><article><h3>Timeout handoff</h3><p>Check the receiving log for event feed-047 before retrying. The client cannot tell from a timeout whether the receiver processed the alert.</p></article><article><h3>Delivery policy</h3><p>The worker uses a simulated clock and HTTP responses. It honors the supplied delay and stops after four attempts. A real receiver also needs duplicate protection.</p></article></section>
+<aside class="feedback"><div><h3>Have a data issue to investigate?</h3><p>Send a redacted example, the expected output and what went wrong. Leave out keys and personal data.</p></div><a href="https://cryptojobslist.com/@pyfeedlab" class="cta">Contact on CryptoJobsList ↗</a></aside>
+</main>
+<footer><span>PyFeed Lab · Japan (JST) · Remote, part-time</span><div class="links"><a href="https://superteam.fun/earn/t/pyfeedlab">Superteam ↗</a><a href="https://www.remote3.co/p/pyfeedlab">Remote3 ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a></div></footer>
+</body></html>

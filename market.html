@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaps in the feed · PyFeed Lab</title>
+<meta name="description" content="Investigate a four-hour BTC price feed with 48 rows and 43 usable prices.">
+<link rel="canonical" href="https://pandevweb3.github.io/market-data-lab/market.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gaps in the feed · PyFeed Lab">
+<meta property="og:description" content="Investigate a four-hour BTC price feed with 48 rows and 43 usable prices.">
+<meta property="og:url" content="https://pandevweb3.github.io/market-data-lab/market.html">
+<meta property="og:image" content="https://pandevweb3.github.io/market-data-lab/market.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Investigate a four-hour BTC price feed with 48 rows and 43 usable prices.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pandevweb3.github.io/market-data-lab/market.png">
+<link rel="icon" type="image/png" href="pyfeed.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="reports.js"></script>
+<script defer src="portfolio.js"></script>
+</head>
+<body>
+<nav aria-label="Main"><a class="word" href="./index.html"><img src="pyfeed.png" width="40" height="40" alt="">PyFeed Lab</a>
+<div class="links"><a class="hideSmall" href="./index.html#work">Work</a><a class="hideSmall" href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a><a href="./PyFeed-Lab-Resume.pdf">CV (PDF)</a><a class="cta" href="https://cryptojobslist.com/@pyfeedlab">Contact ↗</a></div></nav>
+<main>
+<div class="strip"><a href="index.html">← Overview</a><a href="bitcoin.html" >Bitcoin audit</a><a href="payments.html" >Payments</a><a href="webhooks.html" >Webhooks</a><a href="market.html" aria-current="page">Price feeds</a></div><noscript>Enable JavaScript to interact with the data. <a href="https://github.com/PanDevWeb3/market-data-lab">Read the results on GitHub</a>.</noscript>
+<section data-panel="prices" class="case">
+<div class="caseTop"><div><small>04 / Synthetic BTC and ETH feeds</small><h1>Can a full feed still be missing prices?</h1>
+<p>Compare 48 incoming rows with a clean reference. The audit checks every five-minute interval and shows which prices a dashboard should leave out.</p></div><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/feedcheck.py">Python source ↗</a></div>
+<div class="content">
+<div class="row"><div class="switch" id="market" aria-label="Market"><button data-key="BTC-USD">BTC / USD</button><button data-key="ETH-USD">ETH / USD</button></div>
+<div class="tools"><div class="switch" id="source" aria-label="Dataset"><button data-key="incoming">Incoming</button><button data-key="reference">Reference</button></div><button class="download" id="download">Export JSON ↓</button></div></div>
+<div class="metric" id="metrics" aria-live="polite"></div>
+<div class="chart"><svg id="plot" role="img" aria-label="Accepted prices over time with missing and conflicting observations marked"></svg></div>
+<div class="legend"><span style="--c:#007b70">Accepted price</span><span style="--c:#f4936e">Excluded slot</span><span style="--c:#d39b1e">Repeat removed</span><strong id="status"></strong></div>
+
+<div class="grid below">
+<article class="panel"><div class="row"><h3>Quality checks</h3><span class="count" id="count"></span></div><p class="sub">Conflicting prices stay out of the series. No interpolation.</p><div id="findings"></div></article>
+<article class="panel dark"><div class="row"><h3>Incident replay</h3><button id="play">▶ Replay</button></div><p class="sub">Six checks of the same window, one minute apart. The second failure opens an incident.</p><ol class="events" id="events"></ol><p class="note" id="summary" aria-live="polite"></p></article>
+</div>
+
+<div class="actions"><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/CASE.md">Read the support ticket ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/test_lab.py">18 feed and incident tests ↗</a></div>
+</div></section>
+<section class="sourcebox"><article><h3>How the count fooled the check</h3><p>Three missing rows were hidden by extra copies. A non-finite price and conflicting prices cost two more slots. The BTC series has only 43 usable observations.</p></article><article><h3>Recovery rule</h3><p>Two consecutive failed checks open one incident. A healthy check closes it. SQLite records state and outgoing notices together so a replay does not create duplicate alerts.</p></article></section>
+<aside class="feedback"><div><h3>Have a data issue to investigate?</h3><p>Send a redacted example, the expected output and what went wrong. Leave out keys and personal data.</p></div><a href="https://cryptojobslist.com/@pyfeedlab" class="cta">Contact on CryptoJobsList ↗</a></aside>
+</main>
+<footer><span>PyFeed Lab · Japan (JST) · Remote, part-time</span><div class="links"><a href="https://superteam.fun/earn/t/pyfeedlab">Superteam ↗</a><a href="https://www.remote3.co/p/pyfeedlab">Remote3 ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a></div></footer>
+</body></html>

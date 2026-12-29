@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing block · PyFeed Lab</title>
+<meta name="description" content="See how one duplicated row hides a missing Bitcoin block and understates a transaction total by 722.">
+<link rel="canonical" href="https://pandevweb3.github.io/market-data-lab/bitcoin.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The missing block · PyFeed Lab">
+<meta property="og:description" content="See how one duplicated row hides a missing Bitcoin block and understates a transaction total by 722.">
+<meta property="og:url" content="https://pandevweb3.github.io/market-data-lab/bitcoin.html">
+<meta property="og:image" content="https://pandevweb3.github.io/market-data-lab/bitcoin.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="See how one duplicated row hides a missing Bitcoin block and understates a transaction total by 722.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pandevweb3.github.io/market-data-lab/bitcoin.png">
+<link rel="icon" type="image/png" href="pyfeed.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="reports.js"></script>
+<script defer src="portfolio.js"></script>
+</head>
+<body>
+<nav aria-label="Main"><a class="word" href="./index.html"><img src="pyfeed.png" width="40" height="40" alt="">PyFeed Lab</a>
+<div class="links"><a class="hideSmall" href="./index.html#work">Work</a><a class="hideSmall" href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a><a href="./PyFeed-Lab-Resume.pdf">CV (PDF)</a><a class="cta" href="https://cryptojobslist.com/@pyfeedlab">Contact ↗</a></div></nav>
+<main>
+<div class="strip"><a href="index.html">← Overview</a><a href="bitcoin.html" aria-current="page">Bitcoin audit</a><a href="payments.html" >Payments</a><a href="webhooks.html" >Webhooks</a><a href="market.html" >Price feeds</a></div><noscript>Enable JavaScript to interact with the data. <a href="https://github.com/PanDevWeb3/market-data-lab">Read the results on GitHub</a>.</noscript>
+<section class="case"><div class="caseTop"><div><small>01 / Public Bitcoin data + simulated fault</small><h1>How can an export lose 722 transactions and still have 60 rows?</h1>
+<p>I took 60 consecutive Bitcoin blocks from Blockstream and introduced one page-boundary error in a copy. Switch between the two exports, then inspect the low point at 839,972.</p></div><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/block_audit.py">Python source ↗</a></div>
+<div class="content">
+<div class="row"><div class="switch" aria-label="Block export"><button data-run="broken" aria-pressed="true">Simulated fault</button><button data-run="clean">Verified snapshot</button></div>
+<div class="tools"><a href="blocks.csv" download>Source CSV ↓</a><button id="blockSave">Audit JSON ↓</button></div></div>
+<div class="metric" id="blockCounts" aria-live="polite"></div>
+<div class="row"><h3>Transactions per block</h3><small>19–20 Apr 2024 · UTC</small></div>
+<svg id="blockPlot" role="img" aria-label="Transactions by block height, with the selected block highlighted"></svg>
+<div class="inspect"><div class="row"><label for="probe">Inspect a height</label><div class="tools"><button id="outlier">One transaction</button><button id="boundary">Page boundary</button></div></div>
+<input id="probe" type="range" min="839970" max="840029" value="840000" step="1"><div id="reading" aria-live="polite"></div></div>
+<p class="callout blockNote" id="blockWhy" aria-live="polite"></p>
+<div class="below"><h3>What changed at the page boundary?</h3>
+<div class="overflow"><table><thead><tr><th>Row</th><th>Expected block</th><th>Observed block</th><th>Transactions</th><th>Decision</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p class="note">The total above sums all raw rows before deduplication. The chart counts each accepted block once. A gap blocks publication of the batch.</p>
+<details><summary>Inspect all 60 source records</summary><div id="allRows"><table><thead><tr><th>Height</th><th>UTC</th><th>Transactions</th><th>Weight</th></tr></thead><tbody id="records"></tbody></table></div></details>
+</div></div></section>
+<section class="sourcebox">
+<article><h3>A real low value</h3><p>Block 839,972 contains one transaction. I checked its height, timestamp, transaction count and weight against two public APIs. Both returned the same four fields, so the record stays in the sample.</p><div class="actions"><a href="https://blockstream.info/api/blocks/839979">Blockstream ↗</a><a href="https://mempool.space/api/blocks/839972">mempool.space ↗</a></div></article>
+<article><h3>How I would recover the batch</h3><p>Hold the export, fetch the missing height again and compare the duplicate records. Release once all 60 heights have one unambiguous record. The fault was injected locally. The source snapshot is unchanged.</p><details><summary>Reproduce with Python</summary><p>From the repository, run <code>python block_audit.py</code> offline. The optional <code>--verify</code> flag requests six pages of public data and cross-checks the low point.</p></details><div class="actions"><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/test_blocks.py">10 regression tests ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/AUDIT.md">Incident report ↗</a></div></article>
+</section>
+<aside class="feedback"><div><h3>Have a data issue to investigate?</h3><p>Send a redacted example, the expected output and what went wrong. Leave out keys and personal data.</p></div><a href="https://cryptojobslist.com/@pyfeedlab" class="cta">Contact on CryptoJobsList ↗</a></aside>
+</main>
+<footer><span>PyFeed Lab · Japan (JST) · Remote, part-time</span><div class="links"><a href="https://superteam.fun/earn/t/pyfeedlab">Superteam ↗</a><a href="https://www.remote3.co/p/pyfeedlab">Remote3 ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a></div></footer>
+</body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six decimal places · PyFeed Lab</title>
+<meta name="description" content="Match six invoices to token transfers and inspect an excess of 0.000001 tokens.">
+<link rel="canonical" href="https://pandevweb3.github.io/market-data-lab/payments.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Six decimal places · PyFeed Lab">
+<meta property="og:description" content="Match six invoices to token transfers and inspect an excess of 0.000001 tokens.">
+<meta property="og:url" content="https://pandevweb3.github.io/market-data-lab/payments.html">
+<meta property="og:image" content="https://pandevweb3.github.io/market-data-lab/payments.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Match six invoices to token transfers and inspect an excess of 0.000001 tokens.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pandevweb3.github.io/market-data-lab/payments.png">
+<link rel="icon" type="image/png" href="pyfeed.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="reports.js"></script>
+<script defer src="portfolio.js"></script>
+</head>
+<body>
+<nav aria-label="Main"><a class="word" href="./index.html"><img src="pyfeed.png" width="40" height="40" alt="">PyFeed Lab</a>
+<div class="links"><a class="hideSmall" href="./index.html#work">Work</a><a class="hideSmall" href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a><a href="./PyFeed-Lab-Resume.pdf">CV (PDF)</a><a class="cta" href="https://cryptojobslist.com/@pyfeedlab">Contact ↗</a></div></nav>
+<main>
+<div class="strip"><a href="index.html">← Overview</a><a href="bitcoin.html" >Bitcoin audit</a><a href="payments.html" aria-current="page">Payments</a><a href="webhooks.html" >Webhooks</a><a href="market.html" >Price feeds</a></div><noscript>Enable JavaScript to interact with the data. <a href="https://github.com/PanDevWeb3/market-data-lab">Read the results on GitHub</a>.</noscript>
+<section data-panel="wallets" class="case">
+<div class="caseTop"><div><small>02 / Simulated token transfers</small><h1>Which invoices have been paid in full?</h1>
+<p>Match token transfer logs to six invoices. Compare two snapshots to see how a split payment and a final confirmation change the result.</p></div><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/reconcile.py">Python source ↗</a></div>
+<div class="content">
+<div class="row"><div class="switch" aria-label="Transfer snapshot"><button data-snap="0">Initial snapshot</button><button data-snap="1">After updates</button></div><button id="walletDownload">Export JSON ↓</button></div>
+<div id="counts" aria-live="polite" class="metric"></div>
+<div class="overflow"><table class="numbers" aria-label="Amounts in simulated token units"><thead><tr><th>Invoice</th><th>Due</th><th>Counted</th><th>Difference</th><th>Result</th></tr></thead><tbody id="invoices"></tbody></table></div>
+<p class="sub">Amounts in token units. Only finalized transfers on the expected network, token and recipient count toward the total.</p>
+<div id="change" class="callout"></div>
+<div class="below"><h3>Transfers on hold</h3><p class="sub">Each row represents one event. An exact copy counts once. Conflicting copies stay on hold together.</p>
+<div class="overflow"><table><thead><tr><th>Network / Tx / Log</th><th>Invoice</th><th>Reason</th></tr></thead><tbody id="holds"></tbody></table></div></div>
+<div class="actions"><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/SUPPORT.md">Read the handoff in EN, 中文 or 日本語 ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab/blob/main/wallets.json">Check the input ↗</a></div>
+</div></section>
+<section class="sourcebox"><article><h3>Payment operations</h3><p>I count finalized transfers only after checking the recipient, network and token. For INV-305, I preserve a six-decimal difference for review.</p></article><article><h3>Data contract</h3><p>The snapshot supplies invoice IDs, token IDs and finality. The matcher uses integer arithmetic. No wallets, ledger changes or live transfers are involved.</p></article></section>
+<aside class="feedback"><div><h3>Have a data issue to investigate?</h3><p>Send a redacted example, the expected output and what went wrong. Leave out keys and personal data.</p></div><a href="https://cryptojobslist.com/@pyfeedlab" class="cta">Contact on CryptoJobsList ↗</a></aside>
+</main>
+<footer><span>PyFeed Lab · Japan (JST) · Remote, part-time</span><div class="links"><a href="https://superteam.fun/earn/t/pyfeedlab">Superteam ↗</a><a href="https://www.remote3.co/p/pyfeedlab">Remote3 ↗</a><a href="https://github.com/PanDevWeb3/market-data-lab">GitHub ↗</a></div></footer>
+</body></html>

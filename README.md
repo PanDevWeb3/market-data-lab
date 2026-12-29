@@ -1,18 +1,28 @@
-# PyFeed Lab · Web3 data and API support
+# PyFeed Lab · Python for Web3 data and APIs
 
-I build Python tools for teams that need to explain a missing price, an unmatched payment or a failed notification. Each example includes a browser demo, a repeatable test and an operator’s next step.
+I investigate missing records, reconcile transfers and test API failure modes. Available for remote, part-time work from Japan. Written support in Chinese, English and Japanese. Calls in Chinese only.
 
-[One-page CV](PyFeed-Lab-Resume.pdf) · [Written support in English, Chinese and Japanese](SUPPORT.md) · [Contact for part-time work](https://cryptojobslist.com/@pyfeedlab)
+[Interactive portfolio](https://pandevweb3.github.io/market-data-lab/) · [One-page CV](PyFeed-Lab-Resume.pdf) · [Trilingual support sample](SUPPORT.md) · [Contact](https://cryptojobslist.com/@pyfeedlab)
 
-## Try the examples
+## Featured investigation
+
+[![An audit of 60 Bitcoin blocks. A simulated duplicate masks a missing height.](bitcoin.png)](https://pandevweb3.github.io/market-data-lab/bitcoin.html)
+
+A Bitcoin export contains **60 rows**. A replayed page boundary replaces one height with a duplicate and hides a **722-transaction shortfall**. A separate block with just one transaction looks suspicious but agrees across two public sources.
+
+[Switch between the exports](https://pandevweb3.github.io/market-data-lab/bitcoin.html) · [Incident report](AUDIT.md) · [Public source snapshot](blocks.csv) · [10 tests](test_blocks.py)
+
+The historical snapshot covers heights 839,970 to 840,029. The ingestion error is injected in a local copy. Run `python block_audit.py` offline, or `python block_audit.py --verify` to compare it with the [Blockstream Esplora API](https://github.com/Blockstream/esplora/blob/master/API.md) and check the low point against [mempool.space](https://mempool.space/api/blocks/839972).
+
+## Simulated engineering cases
 
 | Interactive case | What to try | What the sample shows |
 | --- | --- | --- |
-| [Token payment matching](https://pandevweb3.github.io/market-data-lab/#wallets) | Switch to **After updates** | Two more invoices match. An overpayment of 0.000001 stays visible. |
-| [Webhook delivery](https://pandevweb3.github.io/market-data-lab/#delivery) | Step through recovery, then select **Timeout after sending** | A rate limit triggers a wait. An ambiguous send goes to review. |
-| [Market data audit](https://pandevweb3.github.io/market-data-lab/#prices) | Compare **Incoming** with **Reference** and press **Replay** | All 48 BTC rows arrive, yet only 43 slots have usable prices. |
+| [Token payment matching](https://pandevweb3.github.io/market-data-lab/payments.html) | Switch to **After updates** | Two more invoices match. An overpayment of 0.000001 stays visible. |
+| [Webhook delivery](https://pandevweb3.github.io/market-data-lab/webhooks.html) | Step through recovery, then select **Timeout after sending** | A rate limit triggers a wait. An ambiguous send goes to review. |
+| [Market data audit](https://pandevweb3.github.io/market-data-lab/market.html) | Compare **Incoming** with **Reference** and press **Replay** | All 48 BTC rows arrive, yet only 43 slots have usable prices. |
 
-The demos use synthetic records and simulated HTTP responses. The browser displays precomputed Python results and exports JSON. You can also open [index.html](index.html) from a local checkout. No wallet, API key, live funds or network access is required.
+These three demos use synthetic records and simulated HTTP responses. The browser displays precomputed Python results and exports JSON. You can also open [index.html](index.html) from a local checkout. No wallet, API key, live funds or network access is required.
 
 ## Reproduce the results
 
@@ -23,7 +33,7 @@ python -m unittest -v
 python demo.py
 ```
 
-The suite contains [18 feed and incident tests](test_lab.py) and [17 payment and webhook tests](test_workflows.py). The generator rebuilds the CSV fixtures, [checks.json](checks.json) and the data embedded in the dashboard.
+The 45 tests include [10 block checks](test_blocks.py), [18 feed and incident tests](test_lab.py) and [17 payment and webhook tests](test_workflows.py). The generator rebuilds the CSV fixtures, [checks.json](checks.json) and [reports.js](reports.js), which supplies the browser demos.
 
 ### 1. Match token transfers to invoices
 
@@ -73,6 +83,6 @@ python incidents.py checks.json --db replay.db
 
 The first pass records 12 checks and queues four messages. The second leaves the queue unchanged. Reusing the same observation time with different data raises an error. The outbox is local and has no delivery worker.
 
-Read the [incident report](CASE.md) to see how the missing BTC prices were diagnosed. The fixtures contain 12 issues across 96 rows. The reference feed was generated before introducing faults.
+Read the [incident report](CASE.md) to see how the missing BTC prices were diagnosed. The market fixtures contain 12 issues across 96 rows. The reference feed was generated before introducing faults.
 
 [PyFeed Lab on GitHub](https://github.com/PanDevWeb3) · [Interactive portfolio](https://pandevweb3.github.io/market-data-lab/)
