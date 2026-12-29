@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Data Lab — PyFeed Lab</title>
+<style>
+:root{--fg:#14233c;--dim:#54637a;--bg:#f5f6f8;--line:#dbe1ea;--blue:#224ede;--ink:#10213b;--rust:#b84321;--mint:#167461}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}main,nav{max-width:1152px;margin:auto;padding:0 28px}nav,header,.row,.brand,.tabs,.tools{display:flex;align-items:center;gap:12px}nav,header,.row{justify-content:space-between}nav{height:72px;border-bottom:1px solid var(--line)}.brand{font-weight:760;font-size:19px;letter-spacing:-.5px}.logo{display:grid;place-items:center;background:var(--blue);border-radius:10px;width:34px;height:34px}.mono,small,td,time{font:12px/1.6 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}small,.mono{letter-spacing:.065em;text-transform:uppercase;color:var(--dim)}.tag{display:inline-block;padding:4px 9px;background:#e6ecff;color:#274ec5;border-radius:4px;font-weight:700}header{margin:36px 0 24px;align-items:end;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.055em;line-height:1.12;margin-bottom:9px}h2{font-size:19px;letter-spacing:-.03em}p{color:var(--dim)}.tabs{padding:4px;background:#e5e9f0;gap:3px;border-radius:10px}button,a{font:inherit;cursor:pointer}button{color:var(--dim);border:none;background:transparent;font-weight:650;font-size:13px;padding:9px 14px;border-radius:7px}button:hover{background:#dbe3f9}button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #1232}button:focus-visible,a:focus-visible{outline:3px solid #f68b46;outline-offset:2px}.panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.top{padding:22px 24px 14px;flex-wrap:wrap}.tools{flex-wrap:wrap}.download{border:1px solid var(--line);background:white;color:var(--fg)}.metric{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 24px 0;border-block:1px solid var(--line);padding:18px 0}.metric div{border-right:1px solid var(--line);padding-left:24px}.metric div:first-child{padding:0}.metric div:last-child{border:none}.metric strong{display:block;font-size:30px;letter-spacing:-1.5px;font-weight:660;line-height:1.35;font-variant-numeric:tabular-nums}.chart{padding:16px 20px 7px}.chart svg{display:block;width:100%;height:auto}.chart text{font:12px Consolas,monospace;fill:var(--dim)}.legend{display:flex;gap:15px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--dim);margin:0 24px 18px}.legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:6px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.grid article{padding:22px 23px}.sub{font-size:13px;margin:6px 0 14px}.count{background:#edf0f5;padding:3px 9px;border-radius:10px;font-weight:700;font-size:12px}table{width:100%;text-align:left;border-collapse:collapse}th{font-size:12px;color:var(--dim);font-weight:500}th,td{padding:7px 0;border-bottom:1px solid #e7eaf0}td:nth-child(2){font-weight:700;color:var(--rust)}td:last-child{font:13px/1.4 system-ui,sans-serif}.good{color:var(--mint)}.bad{color:var(--rust)}.dark{background:var(--ink);border-color:var(--ink);color:white}.dark p,.dark small{color:#bdcbe0}.dark button{background:#28436a;color:white}.dark button:hover{background:#395888}.events{padding:0;list-style:none;margin:8px 0}.events li{display:grid;grid-template-columns:54px 92px 1fr;gap:9px;padding:8px 0;border-bottom:1px solid #2b3d58;align-items:center;font-size:13px}.events time{color:#b6c7dc}.events b{font:700 12px Consolas,monospace;color:#a7bce1}.events .open{color:#ff9c73}.events .resolved{color:#68e1bd}.events li.latest{background:#243958}.note{padding:10px 0 0;font-size:13px}.foot{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;padding:5px 0 30px;font-size:13px;color:var(--dim)}a{color:var(--blue);font-weight:600;text-underline-offset:4px}.clean{padding:38px 0;color:var(--mint)}#status{font-size:13px}.dot{display:inline-block;background:currentColor;width:8px;height:8px;border-radius:50%;margin-right:7px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}nav,main{padding:0 15px}.top{padding:17px 15px 10px}.metric{margin:6px 15px 0;grid-template-columns:1fr 1fr;gap:14px}.metric div{padding-left:10px}.metric div:nth-child(odd){padding:0}.metric div:nth-child(even){border:none}.metric strong{font-size:25px}.chart{padding:10px 5px}.grid article{padding:18px 15px}.tabs button,button{padding:8px 10px}.legend{margin:0 15px 15px}.events li{grid-template-columns:47px 74px 1fr;font-size:12px}header{margin:24px 0 18px}.brand{font-size:17px}nav{height:60px}small{font-size:11px}.tag{font-size:10px}}
+</style>
+</head>
+<body>
+<nav><div class="brand"><span class="logo"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M3 14h4l3-9 4 14 3-9h4"/></svg></span> PyFeed Lab</div><small class="tag">Synthetic data</small></nav>
+<main>
+<header><div><h1>Market data quality</h1><p>Compare a faulty feed with its clean reference, then replay the incident.</p></div>
+<div class="tabs" id="market" aria-label="Market"><button data-key="BTC-USD">BTC / USD</button><button data-key="ETH-USD">ETH / USD</button></div></header>
+<section class="panel">
+<div class="row top"><div><h2>Price observations</h2><small>01 Dec 2026 &nbsp; / &nbsp; 00:00–04:00 UTC &nbsp; / &nbsp; 5 min</small></div>
+<div class="tools"><div class="tabs" id="source" aria-label="Dataset"><button data-key="incoming">Incoming</button><button data-key="reference">Reference</button></div><button class="download" id="download">Export JSON ↓</button></div></div>
+<div class="metric" id="metrics" aria-live="polite"></div>
+<div class="chart"><svg id="plot" role="img" aria-label="Accepted prices over time with missing and conflicting observations marked"></svg></div>
+<div class="legend"><span style="--c:#295be0">Accepted price</span><span style="--c:#f4936e">Excluded slot</span><span style="--c:#d39b1e">Repeat removed</span><strong id="status"></strong></div>
+</section>
+<div class="grid">
+<article class="panel"><div class="row"><h2>Quality checks</h2><span class="count" id="count"></span></div><p class="sub">Conflicting prices stay out of the series. No interpolation.</p><div id="findings"></div></article>
+<article class="panel dark"><div class="row"><h2>Incident replay</h2><button id="play">▶ Replay</button></div><p class="sub">Six checks of the same window, one minute apart. The second failure opens an incident.</p><ol class="events" id="events"></ol><p class="note" id="summary" aria-live="polite"></p></article>
+</div>
+<div class="foot"><span>Offline simulation. Alerts stay in a local SQLite outbox.</span><a href="https://github.com/PanDevWeb3/market-data-lab">View source on GitHub ↗</a></div>
+</main>
+<script>
+const bundles=/* BEGIN DATA */{"BTC-USD":{"incoming":{"symbol":"BTC-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":43,"values":["96314.00","96304.00","96268.00","96215.00","96218.00","96270.00","96351.00","96328.00","96374.00",null,null,"96444.00","96544.00","96596.00","96503.00","96607.00","96575.00","96649.00","96558.00","96575.00","96519.00","96462.00",null,"96538.00","96485.00","96455.00","96527.00",null,"96671.00","96725.00","96645.00","96580.00",null,"96740.00","96653.00","96668.00","96645.00","96738.00","96698.00","96621.00","96711.00","96708.00","96800.00","96826.00","96763.00","96810.00","96886.00","96795.00"],"issues":[{"kind":"missing","slot":9},{"kind":"missing","slot":10},{"kind":"duplicate","slot":14,"line":15},{"kind":"invalid","slot":22,"line":23},{"kind":"conflict","slot":27},{"kind":"missing","slot":32},{"kind":"duplicate","slot":38,"line":40}]},"reference":{"symbol":"BTC-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":48,"values":["96314.00","96304.00","96268.00","96215.00","96218.00","96270.00","96351.00","96328.00","96374.00","96349.00","96352.00","96444.00","96544.00","96596.00","96503.00","96607.00","96575.00","96649.00","96558.00","96575.00","96519.00","96462.00","96552.00","96538.00","96485.00","96455.00","96527.00","96608.00","96671.00","96725.00","96645.00","96580.00","96685.00","96740.00","96653.00","96668.00","96645.00","96738.00","96698.00","96621.00","96711.00","96708.00","96800.00","96826.00","96763.00","96810.00","96886.00","96795.00"],"issues":[]},"events":[{"time":"2026-12-01T04:00:00Z","symbol":"BTC-USD","state":"HEALTHY","count":0},{"time":"2026-12-01T04:01:00Z","symbol":"BTC-USD","state":"WATCH","count":7},{"time":"2026-12-01T04:02:00Z","symbol":"BTC-USD","state":"OPEN","count":7},{"time":"2026-12-01T04:03:00Z","symbol":"BTC-USD","state":"MUTED","count":7},{"time":"2026-12-01T04:04:00Z","symbol":"BTC-USD","state":"RESOLVED","count":0},{"time":"2026-12-01T04:05:00Z","symbol":"BTC-USD","state":"HEALTHY","count":0}]},"ETH-USD":{"incoming":{"symbol":"ETH-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":44,"values":["3289.08","3285.06","3279.72","3285.36","3283.86","3281.88","3279.60",null,"3281.58","3277.44","3282.12","3287.76","3290.40","3286.02","3289.38","3290.16","3284.94","3279.66",null,"3272.94","3270.78","3272.82","3276.36","3271.02","3273.90",null,"3276.48","3280.74","3285.78","3288.42","3289.14","3286.80","3287.94","3291.24","3289.80","3296.52","3290.88","3296.82","3303.48",null,"3305.16","3305.94","3305.46","3304.02","3300.66","3298.26","3304.26","3303.72"],"issues":[{"kind":"missing","slot":7},{"kind":"duplicate","slot":12,"line":62},{"kind":"invalid","slot":18,"line":68},{"kind":"missing","slot":25},{"kind":"conflict","slot":39}]},"reference":{"symbol":"ETH-USD","start":"2026-12-01T00:00:00Z","minutes":5,"rows":48,"accepted":48,"values":["3289.08","3285.06","3279.72","3285.36","3283.86","3281.88","3279.60","3276.00","3281.58","3277.44","3282.12","3287.76","3290.40","3286.02","3289.38","3290.16","3284.94","3279.66","3275.34","3272.94","3270.78","3272.82","3276.36","3271.02","3273.90","3271.20","3276.48","3280.74","3285.78","3288.42","3289.14","3286.80","3287.94","3291.24","3289.80","3296.52","3290.88","3296.82","3303.48","3300.18","3305.16","3305.94","3305.46","3304.02","3300.66","3298.26","3304.26","3303.72"],"issues":[]},"events":[{"time":"2026-12-01T04:00:00Z","symbol":"ETH-USD","state":"HEALTHY","count":0},{"time":"2026-12-01T04:01:00Z","symbol":"ETH-USD","state":"WATCH","count":5},{"time":"2026-12-01T04:02:00Z","symbol":"ETH-USD","state":"OPEN","count":5},{"time":"2026-12-01T04:03:00Z","symbol":"ETH-USD","state":"MUTED","count":5},{"time":"2026-12-01T04:04:00Z","symbol":"ETH-USD","state":"RESOLVED","count":0},{"time":"2026-12-01T04:05:00Z","symbol":"ETH-USD","state":"HEALTHY","count":0}]}}/* END DATA */;
+const el=id=>document.getElementById(id);
+let symbol='BTC-USD',source='incoming',timer=null;
+const clock=i=>'0'+Math.floor(i/12)+':'+String(i%12*5).padStart(2,'0');
+const remedies={missing:'Request backfill',invalid:'Reject non-finite value',conflict:'Quarantine both prices',duplicate:'Keep one matching price'};
+const descriptions={HEALTHY:'Clean window',WATCH:'Wait for confirmation',OPEN:'Queue incident alert',MUTED:'Suppress repeat alert',RESOLVED:'Queue recovery notice'};
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+function draw(){
+ const report=bundles[symbol][source], values=report.values, issues=report.issues;
+ const plot=el('plot'),w=Math.max(280,Math.round(plot.getBoundingClientRect().width)),h=w<600?190:230;
+ const prices=values.filter(v=>v!==null).map(Number),low=Math.min(...prices),hi=Math.max(...prices);
+ const X=i=>64+i*(w-86)/47,Y=n=>h-35-(n-low)*(h-58)/(hi-low||1);
+ let s='<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#658bff" stop-opacity=".28"/><stop offset="1" stop-color="#658bff" stop-opacity=".01"/></linearGradient></defs>';
+ for(let i=0;i<=3;i++){
+   const v=low+i*(hi-low)/3, y=Y(v);
+   s+='<path d="M64 '+y+' H'+(w-12)+'" stroke="#e4e9f1"/><text x="55" text-anchor="end" y="'+(y+4)+'">'+fmt(Math.round(v))+'</text>';
+ }
+ for(let i=0;i<48;i+=w<550?12:6)s+='<text x="'+X(i)+'" y="'+(h-7)+'" text-anchor="middle">'+clock(i)+'</text>';
+ let run=[];
+ function finish(){
+   if(!run.length)return;
+   let line=run.map(i=>X(i)+','+Y(+values[i])).join(' ');
+   s+='<polygon fill="url(#fill)" points="'+X(run[0])+','+(h-30)+' '+line+' '+X(run.at(-1))+','+(h-30)+'"/><polyline points="'+line+'" stroke="#2855df" stroke-width="2.5" fill="none" stroke-linejoin="round"/>';run=[];
+ }
+ values.forEach((v,i)=>{if(v===null)finish();else run.push(i)});finish();
+ values.forEach((v,i)=>{
+   const issue=issues.find(q=>q.slot===i),x=X(i);
+   if(v===null)s+='<rect x="'+(x-Math.max(2,(w-86)/108))+'" y="11" width="'+Math.max(4,(w-86)/54)+'" height="'+(h-40)+'" rx="2" fill="#ffe1d5"/><path stroke="#cf512a" stroke-dasharray="3 4" d="M'+x+' 12V'+(h-30)+'"/>';
+   else s+='<circle cx="'+x+'" cy="'+Y(+v)+'" r="'+(issue?4.8:2.2)+'" fill="'+(issue?'#d39b1e':'#2855df')+'"/>';
+   s+='<rect x="'+(x-(w-86)/94)+'" y="5" width="'+((w-86)/47)+'" height="'+(h-30)+'" fill="transparent"><title>'+clock(i)+' UTC · '+(v?'$'+fmt(v):'excluded')+(issue?' · '+issue.kind:'')+'</title></rect>';
+ });
+ plot.setAttribute('viewBox','0 0 '+w+' '+h);plot.innerHTML=s;
+}
+function showEvents(n,playing){
+ const items=bundles[symbol].events.slice(0,n);
+ el('events').innerHTML=items.map((e,i)=>'<li class="'+(playing&&i===n-1?'latest':'')+'"><time>'+e.time.slice(11,16)+'</time><b class="'+e.state.toLowerCase()+'">'+e.state+'</b><span>'+descriptions[e.state]+'</span></li>').join('');
+ el('summary').textContent=items.filter(e=>['OPEN','RESOLVED'].includes(e.state)).length+' messages queued · '+n+' of 6 checks · UTC';
+ el('play').textContent=playing?'Skip to end':'▶ Replay';
+}
+function stop(){clearInterval(timer);timer=null;showEvents(6,false)}
+el('play').onclick=()=>{if(timer)return stop();let n=1;showEvents(n,true);timer=setInterval(()=>{n++;if(n===6)stop();else showEvents(n,true)},800)};
+function render(){
+ const report=bundles[symbol][source], list=report.issues;
+ const metrics=[['Rows read',report.rows],['Valid slots',report.accepted+' / 48'],['Coverage',(report.accepted/48*100).toFixed(1)+'%'],['Findings',list.length]];
+ el('metrics').innerHTML=metrics.map(([k,v],i)=>'<div><small>'+k+'</small><strong class="'+(i===3?(v?'bad':'good'):'')+'">'+v+'</strong></div>').join('');
+ el('status').textContent=list.length?'Review required':'All checks passed';el('status').className=list.length?'bad':'good';
+ el('count').textContent=list.length+' findings';
+ el('findings').innerHTML=list.length?'<table><thead><tr><th>UTC</th><th>Finding</th><th>Handling</th></tr></thead><tbody>'+list.map(q=>'<tr><td>'+clock(q.slot)+'</td><td>'+q.kind+'</td><td>'+remedies[q.kind]+'</td></tr>').join('')+'</tbody></table>':'<p class="clean">All 48 slots contain one valid observation.</p>';
+ document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',String([symbol,source].includes(b.dataset.key))));
+ draw();stop();
+}
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{if(b.parentElement.id==='market')symbol=b.dataset.key;else source=b.dataset.key;render()});
+el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(bundles[symbol][source],null,2)],{type:'application/json'}));a.download=symbol+'-'+source+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+window.addEventListener('resize',draw);render();
+</script>
+</body></html>
